@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1619">
   <meta name="description" content="安心保保险顾问 Agent 案例。查看保险条款问答、产品查询、组合推荐和用户确认的工作流。">
-  <title>安心保 · 保险知识检索与保障方案编排 Agent · 张艺豪</title>
+  <title>安心保 · 智能保险咨询与保障规划系统 · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../../favicon.png">
   <link rel="stylesheet" href="../../../assets/portfolio.ba07276947.css">
   <script src="../../../case-switcher.js" defer></script>
@@ -15,18 +15,40 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="wordmark" href="../../../"><span aria-hidden="true">ZY</span>张艺豪</a>
-      <nav aria-label="主导航"><a href="../../../#anxinbao">返回项目</a><a href="#scenario">业务流程</a><a href="#implementation">实现</a></nav>
+      <nav aria-label="主导航"><a href="../../../#anxinbao">返回项目</a><a href="#implementation">后端</a><a href="#deployment">部署</a></nav>
     </div>
   </header>
   <main class="shell" id="main">
     <header class="case-intro">
-      <p class="eyebrow">Agent 应用 · 参考课程架构独立实现顾问后端</p>
-      <h1>安心保<br>保险知识检索与保障方案编排 Agent</h1>
-      <p class="lede">选保险往往要在产品页、长条款和多个候选方案之间来回切换。安心保在商城里提供一个顾问入口，让用户能先问清条款，再筛产品、比较组合，并确认是否保存。</p>
+      <p class="eyebrow">Agent 应用 · 负责后端开发与项目部署</p>
+      <h1>安心保<br>智能保险咨询与保障规划系统</h1>
+      <p class="lede">我参考课程架构实现了保险商城的顾问后端，并负责在 Linux 上用 Docker Compose 配置依赖、启动服务和联调。用户可以在同一会话中查条款、筛产品、组合保障方案，并确认是否保存。</p>
     </header>
 
+    <section class="case-section" id="implementation" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">后端实现</h2>
+      <p>后端用 FastAPI 接收会话请求，LangGraph 管理工作流和状态。条款检索使用 Milvus，结构化数据和会话状态用 PostgreSQL 管理。商城产品与方案由业务接口处理。</p>
+      <div class="detail-list">
+        <article><h3>会话接入与流式响应</h3><p>请求沿会话 ID 接入工作流。会话状态带上已识别的产品、前文需求和等待确认的方案。前端通过 SSE 接收回复片段、条款引用和确认事件，用户可以在同一个会话里改预算或接着问上一款产品。</p></article>
+        <article><h3>保险条款解析与索引构建</h3><p>我把 PDF 转换成 Markdown，按标题整理章节层级。较完整的父块保留责任、限制和例外等上下文，子块便于命中问题。入库时用产品标识和父块标识关联两层数据，便于检索后定位原文。</p></article>
+        <article><h3>混合检索与条款溯源</h3><p>问指定产品时先缩小到该产品。Milvus 同时做语义召回和关键词召回，合并并重排命中的子块，再从 PostgreSQL 取回父块供模型回答。例如匹配「免赔额」之后，还能带上同一段里适用范围或前提条件，引用随回复返回。</p></article>
+        <article><h3>Agent 路由与业务工具调用</h3><p>LangGraph 按意图把条款问答、查产品和方案推荐交给各自的流程。产品查询把对话里的险种、预算等条件转成工具参数，从商城拿实际候选。用户修改单项条件时，会话保留其余已明确的需求，再按新的条件查询。</p></article>
+        <article><h3>人工确认与方案持久化</h3><p>生成组合后先发出确认事件，用 LangGraph 的 interrupt 暂停。下一次请求带回同一会话 ID 和用户选择，Command 恢复到暂停位置。确认时调用保存工具，拒绝时结束本次写入。前端据此显示确认状态与处理结果。</p></article>
+      </div>
+    </section>
+
+    <section class="case-section" id="deployment" aria-labelledby="insurance-data-title">
+      <h2 id="insurance-data-title">Linux 与 Docker Compose 部署</h2>
+      <p>后端开发和部署都是我负责。我在 Linux 环境中用 Docker Compose 启动 PostgreSQL、Milvus 及其依赖，把依赖服务与应用的连接配置对齐，再启动后端做商城与顾问的全链路联调。</p>
+      <div class="method-grid">
+        <article><h3>启动基础服务</h3><p>用 Compose 管理 PostgreSQL、Milvus、etcd 和 MinIO。持久化目录通过卷保存，分开查看各个容器的状态与日志，确认依赖就绪后再连接应用。</p></article>
+        <article><h3>连接数据库与检索服务</h3><p>核对应用配置里的服务地址，跑通数据库和 Milvus 连接。按条款入库流程准备索引后，先发一条指定产品的问答请求，核对产品范围、实际命中和引用是否连得起来。</p></article>
+        <article><h3>端到端业务联调</h3><p>从商城入口验证流式回复、产品查询与确认事件。再分别检查确认和拒绝分支，看方案是否按预期写入。遇到连接问题，先区分是依赖容器、应用连接还是请求处理的问题。</p></article>
+      </div>
+    </section>
+
     <section class="case-section" id="interface" aria-labelledby="interface-title">
-      <h2 id="interface-title">顾问从哪里进入</h2>
+      <h2 id="interface-title">顾问服务接入</h2>
       <p>商城首页按医疗险、重疾险、寿险、意外险等类别展示产品。用户可以先点开感兴趣的产品，也可以从「让顾问帮我选」发起咨询。我的实现工作集中在顾问后端，包括对话编排、条款检索、业务工具和会话恢复。</p>
       <figure class="architecture">
         <a href="../../../assets/insurance-store.webp" aria-label="打开安心保商城完整截图"><img src="../../../assets/insurance-store-preview.webp" width="948" height="603" alt="安心保产品列表界面，有险种筛选、产品卡片和让顾问帮我选的入口"></a>
@@ -35,8 +57,8 @@
     </section>
 
     <section class="case-section" id="scenario" aria-labelledby="scenario-title" data-switcher>
-      <h2 id="scenario-title">从咨询到方案保存</h2>
-      <p>按下面的示例对话，看看每一步用了什么信息、调用了什么工具，以及什么时候才允许保存方案。</p>
+      <h2 id="scenario-title">会话数据流与业务编排</h2>
+      <p>以下示例按咨询阶段展示各节点的输入、工具调用与状态更新，直至用户确认后保存方案。</p>
       <div class="view-controls" role="group" aria-label="选择对话节点" hidden>
         <button type="button" class="button" aria-controls="policy-step" aria-pressed="true">条款问答</button>
         <button type="button" class="button" aria-controls="product-step" aria-pressed="false">产品查询</button>
@@ -65,27 +87,9 @@
       </article>
     </section>
 
-    <section class="case-section" id="implementation" aria-labelledby="implementation-title">
-      <h2 id="implementation-title">后端实现</h2>
-      <div class="detail-list">
-        <article><h3>我先把条款的层级保留下来</h3><p>条款里经常一段写保险责任、下一段接限制条件。我把 PDF 转成 Markdown 后，沿章节标题取父块，再切出适合召回的小片段。小片段用于定位问题，父块用于补足上下文。查询时先按产品标识过滤，在 Milvus 里混合检索并重排，然后从 PostgreSQL 取回对应段落，把来源一起返回。</p></article>
-        <article><h3>我把条款、查产品和写方案分开处理</h3><p>我用 LangGraph 把意图识别、条款检索和商城工具编排到工作流中。问条款时，回答从检索结果里找依据。查产品时，按照条件调用业务工具，拿到产品数据后再做候选组合。用户说「这款」或「把预算改低一点」时，图里的会话状态仍能带上前文涉及的产品或已明确的需求。</p></article>
-        <article><h3>保存前，我把流程停下来等用户</h3><p>FastAPI 通过 SSE 推送回复、引用和确认事件，PostgreSQL 保存会话状态。LangGraph 在保存前用 interrupt 暂停。前端发起下一次请求时带回同一会话 ID 和用户选择，再用 Command 恢复执行。我把写入放在确认之后，让用户能先看到具体要保存的方案。</p></article>
-      </div>
-    </section>
-
-    <section class="case-section" aria-labelledby="insurance-data-title">
-      <h2 id="insurance-data-title">一段对话里的数据怎样流转</h2>
-      <div class="method-grid">
-        <article><h3>条款回答带上出处</h3><p>我把条款的产品标识和父块标识随索引一起保存。检索时先筛产品，再同时考虑语义相近的文字和精确关键词。比如「免赔额」命中的短句上方如果还有适用条件，取回父段落后就能一起交给模型。</p></article>
-        <article><h3>方案取自商城候选</h3><p>我从当前对话提取保障需求、产品类别和预算条件，通过产品查询工具拿候选。推荐环节可沿用修改前的已确认条件，再对新的预算或险种要求重新筛选。</p></article>
-        <article><h3>确认前后分开处理</h3><p>生成方案后先展示给用户，图的执行状态停在确认前。收到同一会话的确认信号才调用方案保存接口。收到拒绝时结束本次写入，商城里不会因此新建方案。</p></article>
-      </div>
-    </section>
-
     <section class="case-section" aria-labelledby="insurance-demo-title">
-      <h2 id="insurance-demo-title">我会用一段对话来介绍它</h2>
-      <p>我会先指定一款医疗险，问免赔额，再点开引用看完整条款。接着把需求改成预算内的保障组合，看看它查了哪些候选、推荐里用了哪些产品。最后分别选择确认和拒绝，沿同一个会话看两条分支如何结束。这一段能把检索、工具调用和业务写入各自负责什么讲清楚。</p>
+      <h2 id="insurance-demo-title">咨询场景与验收路径</h2>
+      <p>我用一条医疗险咨询串联各环节。先用免赔额问题校验原文引用，再将需求改为预算内的保障组合，核对工具返回的候选与方案中的产品是否一致，最后分别验证确认保存与拒绝写入两条分支。</p>
     </section>
   </main>
   <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../../#anxinbao">返回安心保项目卡</a><a href="../../../#contact">联系我</a></footer>

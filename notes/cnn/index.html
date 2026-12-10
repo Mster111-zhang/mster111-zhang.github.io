@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="围绕卷积核、步幅与填充，核对特征图大小和通道。">
-  <title>卷积神经网络（CNN） · 技术笔记 · 张艺豪</title>
+  <title>卷积神经网络（CNN） · 学习笔记 · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
   <link rel="stylesheet" href="../../assets/study.a814f97102.css">
@@ -16,7 +16,7 @@
     <nav aria-label="主导航"><a href="../../#note-cnn">返回笔记卡</a></nav>
   </div></header>
   <main class="shell study-page" id="main">
-    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>卷积神经网络（CNN）</h1><p class="lede">围绕卷积核、步幅与填充，核对特征图大小和通道。</p></header>
+    <header class="case-intro"><p class="eyebrow">学习笔记</p><h1>卷积神经网络（CNN）</h1><p class="lede">围绕卷积核、步幅与填充，核对特征图大小和通道。</p></header>
     <section class="case-section study-chapter" aria-labelledby="chapter-title">
       <h2 id="chapter-title">知识点与代码</h2>
             <p class="panel-copy">我先沿着输入和输出推卷积层的形状，再对照 LeNet-5、AlexNet、GoogLeNet 和 ResNet 看结构怎样演进。</p>
@@ -49,6 +49,26 @@ x = torch.randn(2, 8, 14, 14)
 result = torch.relu(x + block(x))
 print(result.shape)  # [2, 8, 14, 14]</code></pre>
             <p class="example-caption">相加前两条分支的形状要一致。遇到通道数或步幅变化，可以用带匹配步幅的 <code>1×1</code> 卷积对齐捷径分支。</p>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="family-title">
+      <h2 id="family-title">对照四种典型结构</h2>
+      <ul class="point-list">
+        <li><strong>LeNet-5。</strong> 从卷积、池化到全连接依次处理。适合拿小尺寸图像逐层推算高宽与通道，再计算展平长度。</li>
+        <li><strong>AlexNet。</strong> 使用更深的卷积堆叠与较多通道。复习时可以对照卷积输出、池化下采样、全连接，以及训练阶段的 Dropout。</li>
+        <li><strong>GoogLeNet。</strong> Inception 让同一输入经过不同路径。例如使用 1×1 和 3×3 卷积，空间尺寸对齐后沿通道维拼接。</li>
+        <li><strong>ResNet。</strong> 将主分支的输出与捷径相加。输入输出形状相同时可直接连接，通道或空间尺寸变化时可用映射对齐。</li>
+      </ul>
+      <h4>示例三 · 拼接两个不同感受野的分支</h4>
+      <pre><code>import torch
+from torch import nn
+
+x = torch.zeros(2, 8, 14, 14)
+branch_1x1 = nn.Conv2d(8, 4, kernel_size=1)
+branch_3x3 = nn.Conv2d(8, 6, kernel_size=3, padding=1)
+parts = [branch_1x1(x), branch_3x3(x)]
+features = torch.cat(parts, dim=1)
+print(features.shape)  # [2, 10, 14, 14]</code></pre>
+      <p class="example-caption">这里拼接的是通道，两支的高、宽和批次大小需要匹配。残差块用逐元素相加，要求两条分支的通道数也一致。</p>
     </section>
     <section class="case-section study-chapter" aria-labelledby="review-title">
       <h2 id="review-title">复习时可以核对</h2>

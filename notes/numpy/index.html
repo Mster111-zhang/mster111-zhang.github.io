@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="先看形状和轴，再检查切片、广播与按轴聚合。">
-  <title>NumPy 数组库 · 技术笔记 · 张艺豪</title>
+  <title>NumPy 数组库 · 学习笔记 · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
   <link rel="stylesheet" href="../../assets/study.a814f97102.css">
@@ -16,7 +16,7 @@
     <nav aria-label="主导航"><a href="../../#note-numpy">返回笔记卡</a></nav>
   </div></header>
   <main class="shell study-page" id="main">
-    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>NumPy 数组库</h1><p class="lede">先看形状和轴，再检查切片、广播与按轴聚合。</p></header>
+    <header class="case-intro"><p class="eyebrow">学习笔记</p><h1>NumPy 数组库</h1><p class="lede">先看形状和轴，再检查切片、广播与按轴聚合。</p></header>
     <section class="case-section study-chapter" aria-labelledby="chapter-title">
       <h2 id="chapter-title">知识点与代码</h2>
             <p class="panel-copy">先认识形状和类型，再练创建、索引、变形、广播和聚合。做每一步时，可以先猜输出形状，再用打印结果验证。</p>
@@ -43,6 +43,22 @@ scores = np.array([[82, 75, 91], [68, 90, 85]])
 adjusted = scores + np.array([2, 0, 1])
 print(adjusted[adjusted &gt;= 85])  # [92 90 86]
 print(adjusted.mean(axis=0))  # [77.  82.5 89. ]</code></pre>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="axis-practice">
+      <h2 id="axis-practice">用形状检查索引、聚合和矩阵运算</h2>
+      <ul class="point-list">
+        <li>二维数组用 <code>a[:, 1]</code> 取一列，结果是一维。用 <code>a[:, 1:2]</code> 可以保留长度为 1 的第二个轴，方便后续广播。</li>
+        <li>对 <code>(N, C)</code> 的表，<code>axis=0</code> 消掉样本轴，得到每列统计值。<code>axis=1</code> 消掉特征轴，得到每行统计值。</li>
+        <li>布尔掩码返回符合条件的元素或行。矩阵乘法则要求前一个数组的列数与后一个数组的行数一致。</li>
+      </ul>
+      <h4>示例三 · 花式索引和逐行聚合</h4>
+      <pre><code>import numpy as np
+
+table = np.arange(12).reshape(3, 4)
+print(table[np.arange(3), [0, 1, 2]])  # [0, 5, 10]
+print(table[table.mean(axis=1) &gt;= 6])
+column = table[:, 1:2]
+print(column.shape)  # (3, 1)</code></pre>
     </section>
     <section class="case-section study-chapter" aria-labelledby="review-title">
       <h2 id="review-title">复习时可以核对</h2>

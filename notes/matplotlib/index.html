@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="从一张坐标轴到多子图，明确标题、图例与导出。">
-  <title>Matplotlib 绘图库 · 技术笔记 · 张艺豪</title>
+  <title>Matplotlib 绘图库 · 学习笔记 · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
   <link rel="stylesheet" href="../../assets/study.a814f97102.css">
@@ -16,7 +16,7 @@
     <nav aria-label="主导航"><a href="../../#note-matplotlib">返回笔记卡</a></nav>
   </div></header>
   <main class="shell study-page" id="main">
-    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>Matplotlib 绘图库</h1><p class="lede">从一张坐标轴到多子图，明确标题、图例与导出。</p></header>
+    <header class="case-intro"><p class="eyebrow">学习笔记</p><h1>Matplotlib 绘图库</h1><p class="lede">从一张坐标轴到多子图，明确标题、图例与导出。</p></header>
     <section class="case-section study-chapter" aria-labelledby="chapter-title">
       <h2 id="chapter-title">知识点与代码</h2>
             <p class="panel-copy">从一张图开始，逐步练习多条曲线、多子图和不同图表。我的习惯是先决定图要回答什么问题，再设置轴、图例和输出格式。</p>
@@ -47,6 +47,25 @@ fig.colorbar(im, ax=left)
 right.hist([v for row in grid for v in row], bins=4)
 left.set_title("Grid")
 right.set(xlabel="Value", ylabel="Count", title="Distribution")
+fig.tight_layout()
+plt.show()</code></pre>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="chart-practice">
+      <h2 id="chart-practice">统计图与可比性</h2>
+      <ul class="point-list">
+        <li>直方图的箱数会改变看到的细节。比较两个数据分布时，可以先定好相同的分箱和坐标范围。</li>
+        <li>图例要能对应每条曲线。上下子图描绘相同的横轴时，可以共享横轴，方便沿同一个位置比较。</li>
+        <li>用 <code>ax.set_xlim</code>、<code>ax.set_ylim</code> 固定边界。导出后重新看图像尺寸、图例与坐标文字，确认阅读时仍然清楚。</li>
+      </ul>
+      <h4>示例三 · 共享横轴画两项指标</h4>
+      <pre><code>import matplotlib.pyplot as plt
+
+rounds = [1, 2, 3, 4]
+fig, (top, bottom) = plt.subplots(2, 1, sharex=True)
+top.plot(rounds, [0.9, 0.7, 0.58, 0.48])
+top.set_ylabel("Loss")
+bottom.plot(rounds, [0.62, 0.70, 0.76, 0.81])
+bottom.set(xlabel="Epoch", ylabel="Accuracy")
 fig.tight_layout()
 plt.show()</code></pre>
     </section>

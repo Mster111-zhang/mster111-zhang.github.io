@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="看清一批数据如何经过前向、损失、反向和更新。">
-  <title>深度神经网络（DNN） · 技术笔记 · 张艺豪</title>
+  <title>深度神经网络（DNN） · 学习笔记 · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
   <link rel="stylesheet" href="../../assets/study.a814f97102.css">
@@ -16,7 +16,7 @@
     <nav aria-label="主导航"><a href="../../#note-dnn">返回笔记卡</a></nav>
   </div></header>
   <main class="shell study-page" id="main">
-    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>深度神经网络（DNN）</h1><p class="lede">看清一批数据如何经过前向、损失、反向和更新。</p></header>
+    <header class="case-intro"><p class="eyebrow">学习笔记</p><h1>深度神经网络（DNN）</h1><p class="lede">看清一批数据如何经过前向、损失、反向和更新。</p></header>
     <section class="case-section study-chapter" aria-labelledby="chapter-title">
       <h2 id="chapter-title">知识点与代码</h2>
             <p class="panel-copy">用张量表示数据，用全连接层和激活函数搭基础网络，从前向计算一路看到梯度、参数更新、评估和保存。</p>
@@ -61,6 +61,31 @@ logits = classifier(images)
 loss = nn.CrossEntropyLoss()(logits, labels)
 print(logits.shape, loss.ndim)  # [4, 10]，标量损失</code></pre>
             <p class="example-caption">这里用占位图像检查维度。做十分类时，交叉熵直接接收模型输出的 logits 和类别编号。</p>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="train-details">
+      <h2 id="train-details">训练、评估与保存</h2>
+      <ul class="point-list">
+        <li><strong>选合适的批量。</strong> 全批量用整个训练集估计一次梯度，单样本每次只看一个样本，小批量每次看一组。批量大小会影响内存占用和每轮更新次数，最后一批不一定与前面等长。</li>
+        <li><strong>按任务核对输出。</strong> 回归比较预测值与浮点目标，形状通常相同。分类用形状为 <code>[N, C]</code> 的 logits 和长度为 N 的整数标签。交叉熵直接收 logits。</li>
+        <li><strong>保留复现信息。</strong> 保存权重时也记录网络结构、预处理、数据划分和学习率。加载参数以后，评估仍然需要切换到 <code>eval()</code>。</li>
+      </ul>
+      <h4>示例三 · 按样本数汇总分类评估</h4>
+      <pre><code>import torch
+from torch import nn
+
+def evaluate(model, loader, device):
+    model.eval()
+    criterion = nn.CrossEntropyLoss(reduction="sum")
+    total_loss = correct = count = 0
+    with torch.no_grad():
+        for inputs, labels in loader:
+            inputs, labels = inputs.to(device), labels.to(device)
+            logits = model(inputs)
+            total_loss += criterion(logits, labels).item()
+            correct += (logits.argmax(dim=1) == labels).sum().item()
+            count += labels.numel()
+    return total_loss / count, correct / count</code></pre>
+      <p class="example-caption">在非空测试集中，先累加每批的损失总和和正确数，最后除以实际样本数，避免把最后一个小批次和完整批次赋成同样权重。</p>
     </section>
     <section class="case-section study-chapter" aria-labelledby="review-title">
       <h2 id="review-title">复习时可以核对</h2>

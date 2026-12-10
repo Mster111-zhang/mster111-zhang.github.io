@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="按标签选行列，清理缺失数据，再做分组与透视。">
-  <title>Pandas 标签库 · 技术笔记 · 张艺豪</title>
+  <title>Pandas 标签库 · 学习笔记 · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
   <link rel="stylesheet" href="../../assets/study.a814f97102.css">
@@ -16,7 +16,7 @@
     <nav aria-label="主导航"><a href="../../#note-pandas">返回笔记卡</a></nav>
   </div></header>
   <main class="shell study-page" id="main">
-    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>Pandas 标签库</h1><p class="lede">按标签选行列，清理缺失数据，再做分组与透视。</p></header>
+    <header class="case-intro"><p class="eyebrow">学习笔记</p><h1>Pandas 标签库</h1><p class="lede">按标签选行列，清理缺失数据，再做分组与透视。</p></header>
     <section class="case-section study-chapter" aria-labelledby="chapter-title">
       <h2 id="chapter-title">知识点与代码</h2>
             <p class="panel-copy">用 Series 和 DataFrame 表示带标签的数据，练习从读表、选行列到处理缺失值和数据透视。</p>
@@ -46,6 +46,21 @@ records = pd.DataFrame({
 table = records.pivot_table(index="group", columns="lesson",
                             values="score", aggfunc="mean")
 print(table.loc["A", 1])  # 85.0</code></pre>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="table-practice">
+      <h2 id="table-practice">对齐、拼接与整理表格</h2>
+      <ul class="point-list">
+        <li>Series 相加前会按索引标签对齐，只有一边出现的标签通常得到缺失值。用 <code>add(fill_value=0)</code> 可以显式指定缺的一边如何补齐。</li>
+        <li>用 <code>concat</code> 合并列结构相同的多份表。原表各自都从 0 编号时，可以在按行拼接时重建索引。</li>
+        <li>用 <code>describe()</code> 先检查记录数、分布与范围，再做分组或透视。分组前尤其要核对类别字段是否缺失或写法不一致。</li>
+      </ul>
+      <h4>示例三 · 观察标签对齐造成的缺失值</h4>
+      <pre><code>import pandas as pd
+
+left = pd.Series({"A": 10, "B": 18})
+right = pd.Series({"B": 3, "C": 4})
+print(left + right)               # A、C 缺失，B 为 21
+print(left.add(right, fill_value=0))  # A=10，B=21，C=4</code></pre>
     </section>
     <section class="case-section study-chapter" aria-labelledby="review-title">
       <h2 id="review-title">复习时可以核对</h2>
