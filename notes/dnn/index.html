@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="看清一批数据如何经过前向、损失、反向和更新。">
+  <title>深度神经网络（DNN） · 技术笔记 · 张艺豪</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
+  <link rel="stylesheet" href="../../assets/study.a814f97102.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header"><div class="shell header-layout">
+    <a class="wordmark" href="../../"><span aria-hidden="true">ZY</span>张艺豪</a>
+    <nav aria-label="主导航"><a href="../../#note-dnn">返回笔记卡</a></nav>
+  </div></header>
+  <main class="shell study-page" id="main">
+    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>深度神经网络（DNN）</h1><p class="lede">看清一批数据如何经过前向、损失、反向和更新。</p></header>
+    <section class="case-section study-chapter" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">知识点与代码</h2>
+            <p class="panel-copy">用张量表示数据，用全连接层和激活函数搭基础网络，从前向计算一路看到梯度、参数更新、评估和保存。</p>
+            <ul class="point-list">
+              <li><strong>张量和设备。</strong> 张量有形状、数据类型和设备。模型和输入放在同一设备上。多分类的类别编号通常用 <code>torch.long</code> 保存。</li>
+              <li><strong>模型参数与训练设置。</strong> 线性层的权重和偏置由训练更新。学习率、批量大小、层宽和轮数是在训练前设定的。非线性激活让多层网络能拟合更复杂的关系。</li>
+              <li><strong>批次与梯度。</strong> <code>DataLoader</code> 按批读取样本。每批依次清梯度、做前向、算损失、反向传播、更新参数。整轮遍历训练数据算一个 epoch。全批量与小批量的区别是每次更新用的数据量。</li>
+              <li><strong>评估与复现。</strong> 训练和测试数据分开。评估用 <code>model.eval()</code> 和 <code>torch.no_grad()</code>，保存时用 <code>state_dict()</code> 记录参数，加载到相同结构后再评估。</li>
+            </ul>
+            <h4>示例一 · 走一次小批量回归训练</h4>
+            <pre><code>import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+
+x = torch.linspace(-1, 1, 24).reshape(-1, 1)
+y = 2 * x + 0.5
+loader = DataLoader(TensorDataset(x, y), batch_size=6)
+model = nn.Sequential(nn.Linear(1, 8), nn.ReLU(), nn.Linear(8, 1))
+optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
+
+model.train()
+for inputs, targets in loader:
+    optimizer.zero_grad()
+    loss = nn.functional.mse_loss(model(inputs), targets)
+    loss.backward()
+    optimizer.step()
+
+model.eval()
+with torch.no_grad():
+    print(model(torch.tensor([[0.5]])).shape)  # [1, 1]</code></pre>
+            <h4>示例二 · 手写数字分类的输入和输出</h4>
+            <pre><code>import torch
+from torch import nn
+
+classifier = nn.Sequential(
+    nn.Flatten(), nn.Linear(784, 64),
+    nn.ReLU(), nn.Linear(64, 10),
+)
+images = torch.zeros(4, 1, 28, 28)
+labels = torch.tensor([0, 1, 2, 3])
+logits = classifier(images)
+loss = nn.CrossEntropyLoss()(logits, labels)
+print(logits.shape, loss.ndim)  # [4, 10]，标量损失</code></pre>
+            <p class="example-caption">这里用占位图像检查维度。做十分类时，交叉熵直接接收模型输出的 logits 和类别编号。</p>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="review-title">
+      <h2 id="review-title">复习时可以核对</h2>
+      <ul class="case-list study-review"><li>清梯度放在每批反向传播前。梯度会累积，忘了清理会改变更新量。</li><li>model.eval() 切换模型的评估行为，no_grad() 关闭当前范围的梯度记录。做推理时常同时使用。</li><li>把分类例子的批量从 4 改成 8，补齐 8 个类别标签。观察 logits 的哪一个维度改变。</li></ul>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#note-dnn">返回笔记卡</a></footer>
+</body>
+</html>

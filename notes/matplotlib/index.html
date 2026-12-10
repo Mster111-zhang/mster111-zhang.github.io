@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从一张坐标轴到多子图，明确标题、图例与导出。">
+  <title>Matplotlib 绘图库 · 技术笔记 · 张艺豪</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
+  <link rel="stylesheet" href="../../assets/study.a814f97102.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header"><div class="shell header-layout">
+    <a class="wordmark" href="../../"><span aria-hidden="true">ZY</span>张艺豪</a>
+    <nav aria-label="主导航"><a href="../../#note-matplotlib">返回笔记卡</a></nav>
+  </div></header>
+  <main class="shell study-page" id="main">
+    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>Matplotlib 绘图库</h1><p class="lede">从一张坐标轴到多子图，明确标题、图例与导出。</p></header>
+    <section class="case-section study-chapter" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">知识点与代码</h2>
+            <p class="panel-copy">从一张图开始，逐步练习多条曲线、多子图和不同图表。我的习惯是先决定图要回答什么问题，再设置轴、图例和输出格式。</p>
+            <ul class="point-list">
+              <li><strong>图窗与坐标轴。</strong> <code>Figure</code> 是整张画布，<code>Axes</code> 是实际绘图区域。快速画图可以用 <code>pyplot</code>，有多幅子图时用 <code>fig, ax = plt.subplots()</code> 显式操作各轴。</li>
+              <li><strong>多曲线和子图。</strong> 一幅轴可以叠多条线并加图例。要分开比较时，设定子图网格，按行列访问需要的轴。</li>
+              <li><strong>按用途选图。</strong> 折线适合变化趋势，散点适合看变量关系，条形图适合类别比较，直方图适合看分布，<code>imshow</code> 用于显示规则网格。</li>
+              <li><strong>格式与导出。</strong> 补齐标题、坐标名称、单位和图例。比较两幅图前留意坐标上下限。用 <code>savefig</code> 保存，确认文字和色条有没有被裁掉。</li>
+            </ul>
+            <h4>示例一 · 在同一画布画训练与验证曲线</h4>
+            <pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+epochs = [1, 2, 3, 4]
+ax.plot(epochs, [0.86, 0.67, 0.52, 0.43], label="Train")
+ax.plot(epochs, [0.92, 0.76, 0.69, 0.65], label="Validation")
+ax.set(xlabel="Epoch", ylabel="Loss", title="Learning curves")
+ax.legend()
+ax.grid(alpha=0.3)
+fig.savefig("loss.png", dpi=160, bbox_inches="tight")</code></pre>
+            <h4>示例二 · 网格图与分布图并排</h4>
+            <pre><code>import matplotlib.pyplot as plt
+
+grid = [[1, 2, 3], [2, 4, 6]]
+fig, (left, right) = plt.subplots(1, 2, figsize=(8, 3))
+im = left.imshow(grid, cmap="viridis")
+fig.colorbar(im, ax=left)
+right.hist([v for row in grid for v in row], bins=4)
+left.set_title("Grid")
+right.set(xlabel="Value", ylabel="Count", title="Distribution")
+fig.tight_layout()
+plt.show()</code></pre>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="review-title">
+      <h2 id="review-title">复习时可以核对</h2>
+      <ul class="case-list study-review"><li>两条曲线放在一起比较时，用图例区分，并检查每个点的横坐标是不是同一个量。</li><li>把同一列数据画成折线图和直方图，分别说明图里能读出什么。</li><li>保存图片后重新打开，检查标题、单位和色条是否完整。</li></ul>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#note-matplotlib">返回笔记卡</a></footer>
+</body>
+</html>

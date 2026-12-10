@@ -91,14 +91,15 @@ def card(prefix, route, title, label, description, image=None, action="查看项
     </article>"""
 
 
-def detail(route, title, label, description, sections):
+def detail(route, title, label, description, sections, home_anchor=None):
     prefix = "../" * route.count("/")
     back_route = section_for(route)
-    back_title = NAV[back_route]
+    back_href = f"{prefix}#{home_anchor}" if home_anchor else local(prefix, back_route)
+    back_title = "项目卡" if home_anchor else NAV[back_route]
     contents = "".join(f'<h2>{name}</h2>{body}' for name, body in sections)
     body = f"""<article class="shell article-shell">
       <div class="article-heading">
-        <a class="back" href="{local(prefix, back_route)}">← 返回{back_title}</a>
+        <a class="back" href="{back_href}">← 返回{back_title}</a>
         <p class="metadata">{label}</p>
         <h1>{title}</h1>
         <p class="dek">{description}</p>
@@ -130,7 +131,7 @@ TEXT_TO_SQL = (
 )
 INSURANCE = (
     "projects/agent/insurance/",
-    "安心保 · 保险顾问 Agent",
+    "安心保 · 保险知识检索与保障方案编排 Agent",
     "Agent 应用 · 个人实现",
     "参考课程架构独立实现顾问后端，串联条款问答、产品查询、方案推荐与确认保存。",
 )
@@ -222,17 +223,20 @@ detail(*TEXT_TO_SQL, [
       <li><strong>图表展示</strong>　我根据汇总结果生成 ECharts 参数，用条件分支选择折线图、柱状图或饼图。截图里用柱状图展示各年级平均分的差异。</li>
     </ol>"""),
     ("我怎么查看一次运行", "<p>我会先看生成的 SQL 是不是查对了分组和统计项，再看工具返回的数值。最后把文字和图表与查询结果对一遍。哪里有偏差，就回到对应节点检查输入和输出。</p>"),
-])
+    ("为什么给查数结果配图", "<p>以年级平均成绩为例，我用文字说明比较的指标，再把年级名和平均值变成柱状图的类别和值。查询和展示分成不同节点后，修改图表类型时可以沿用已经查到的数据。</p>"),
+], home_anchor="dify-workflow")
 
 detail(*HEALTH, [
     ("项目背景", "<p>居民、医生和管理员在健康档案管理中需要完成不同操作。本科毕设围绕这些使用场景，开发了档案录入、查询、预警和统计功能。</p>"),
     ("我做了什么", "<ol><li>使用 Spring Boot、MySQL、Redis 和 Bootstrap，按使用场景设计档案录入、查询和异常预警模块。</li><li>根据血糖异常等规则触发短信提醒，用图表展示疫苗接种率与慢性病趋势。</li><li>设计并实现过敏史查询 RESTful API，提供跨机构查询相关档案信息的接口。</li></ol>"),
-])
+    ("从个体档案到统计展示", "<p>我把单份档案的查阅、异常记录的提醒和多份记录的统计按使用场景组织。查看个体时主要核对录入的数据和异常提示。看整体情况时，用汇总图展示疫苗接种率和慢性病趋势。过敏史查询接口则面向有跨机构查询需求的调用方。</p>"),
+], home_anchor="health-records")
 
 detail(*PARKING, [
     ("实习项目", "<p>在北京华育兴业科技有限公司哈尔滨分公司实习期间，我参与了智慧停车管理系统开发。项目使用 Spring Boot、MySQL、JSP、Tomcat 和百度地图 SDK。</p>"),
     ("我做了什么", "<p>按 MVC 划分页面交互、业务逻辑和数据访问，使用 Spring Boot 整合配置。在业务写入涉及多步操作的场景中，使用 MySQL 事务保障原子性和一致性。</p>"),
-])
+    ("多步写入怎样处理", "<p>页面收集操作所需的信息，业务层组织校验和后续写入，数据访问层负责与 MySQL 交互。当一次操作依赖多个写入动作时，把它们放在同一个事务里。中间失败就回滚，避免系统停在部分完成的状态。</p>"),
+], home_anchor="smart-parking")
 
 detail(PATIENT_NOTE, "医学影像分割为什么要按患者划分数据", "医学影像 · 学习笔记",
        "把同一患者的影像留在同一个数据集合，评估更接近模型遇到新病例时的表现。", [

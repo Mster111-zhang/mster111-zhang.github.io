@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从类型判断、字典遍历到带默认参数的函数。">
+  <title>Python 基础 · 技术笔记 · 张艺豪</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
+  <link rel="stylesheet" href="../../assets/study.a814f97102.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header"><div class="shell header-layout">
+    <a class="wordmark" href="../../"><span aria-hidden="true">ZY</span>张艺豪</a>
+    <nav aria-label="主导航"><a href="../../#note-python">返回笔记卡</a></nav>
+  </div></header>
+  <main class="shell study-page" id="main">
+    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>Python 基础</h1><p class="lede">从类型判断、字典遍历到带默认参数的函数。</p></header>
+    <section class="case-section study-chapter" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">知识点与代码</h2>
+            <p class="panel-copy">从变量、基本类型和输出入手，依次练习条件、循环、容器、函数和类。</p>
+            <ul class="point-list">
+              <li><strong>类型与判断。</strong> 字符串、整数、浮点数和布尔值有各自的运算规则。<code>int("0")</code> 得到数字 0，<code>bool("0")</code> 得到真，因为字符串非空。用 <code>if</code>、<code>elif</code>、<code>else</code> 表达互斥分支。</li>
+              <li><strong>容器的选法。</strong> 列表可变且有顺序，元组常用于固定结构。集合适合去重和成员判断，字典按键存取。循环字典时，用 <code>items()</code> 同时拿到键和值。</li>
+              <li><strong>循环与函数。</strong> <code>break</code> 提前结束循环，<code>continue</code> 跳过当前一轮。把筛选规则放进函数，用默认参数给出通常的取值，调用时可以用参数名说明意图。</li>
+              <li><strong>类和继承。</strong> 在 <code>__init__</code> 保存实例属性，用 <code>self</code> 访问。子类可以通过 <code>super()</code> 复用父类初始化，也可以重写方法。</li>
+            </ul>
+            <h4>示例一 · 用函数筛选分数</h4>
+            <pre><code>def passed_ids(scores, threshold=60):
+    return [student for student, score in scores.items()
+            if score &gt;= threshold]
+
+scores = {"a": 83, "b": 61, "c": 76}
+print(passed_ids(scores, threshold=70))  # ['a', 'c']</code></pre>
+            <h4>示例二 · 用子类扩展对象行为</h4>
+            <pre><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def describe(self):
+        return self.name
+
+class GroupMember(Student):
+    def __init__(self, name, group):
+        super().__init__(name)
+        self.group = group
+
+    def describe(self):
+        return f"{super().describe()}，第 {self.group} 组"
+
+print(GroupMember("小周", 2).describe())</code></pre>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="review-title">
+      <h2 id="review-title">复习时可以核对</h2>
+      <ul class="case-list study-review"><li>字符串 &quot;0&quot; 非空，直接转成布尔值是真。若要表达数字是否为零，先转成数值。</li><li>函数的默认值只在定义时计算一次。需要每次新建列表时，可以把默认参数写成 None，在函数体内创建列表。</li><li>把示例里的分数先限定在 0 到 100，再传入筛选函数。试着用默认阈值和指定阈值分别运行。</li></ul>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#note-python">返回笔记卡</a></footer>
+</body>
+</html>

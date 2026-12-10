@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1619">
   <meta name="description" content="安心保保险顾问 Agent 案例。查看保险条款问答、产品查询、组合推荐和用户确认的工作流。">
-  <title>安心保 · 保险顾问 Agent · 张艺豪</title>
+  <title>安心保 · 保险知识检索与保障方案编排 Agent · 张艺豪</title>
   <link rel="icon" type="image/png" href="../../../favicon.png">
   <link rel="stylesheet" href="../../../assets/portfolio.ba07276947.css">
   <script src="../../../case-switcher.js" defer></script>
@@ -15,13 +15,13 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="wordmark" href="../../../"><span aria-hidden="true">ZY</span>张艺豪</a>
-      <nav aria-label="主导航"><a href="../../../#projects">项目</a><a href="#scenario">业务流程</a><a href="#implementation">实现</a></nav>
+      <nav aria-label="主导航"><a href="../../../#anxinbao">返回项目</a><a href="#scenario">业务流程</a><a href="#implementation">实现</a></nav>
     </div>
   </header>
   <main class="shell" id="main">
     <header class="case-intro">
       <p class="eyebrow">Agent 应用 · 参考课程架构独立实现顾问后端</p>
-      <h1>安心保<br>保险顾问 Agent</h1>
+      <h1>安心保<br>保险知识检索与保障方案编排 Agent</h1>
       <p class="lede">选保险往往要在产品页、长条款和多个候选方案之间来回切换。安心保在商城里提供一个顾问入口，让用户能先问清条款，再筛产品、比较组合，并确认是否保存。</p>
     </header>
 
@@ -74,11 +74,20 @@
       </div>
     </section>
 
+    <section class="case-section" aria-labelledby="insurance-data-title">
+      <h2 id="insurance-data-title">一段对话里的数据怎样流转</h2>
+      <div class="method-grid">
+        <article><h3>条款回答带上出处</h3><p>我把条款的产品标识和父块标识随索引一起保存。检索时先筛产品，再同时考虑语义相近的文字和精确关键词。比如「免赔额」命中的短句上方如果还有适用条件，取回父段落后就能一起交给模型。</p></article>
+        <article><h3>方案取自商城候选</h3><p>我从当前对话提取保障需求、产品类别和预算条件，通过产品查询工具拿候选。推荐环节可沿用修改前的已确认条件，再对新的预算或险种要求重新筛选。</p></article>
+        <article><h3>确认前后分开处理</h3><p>生成方案后先展示给用户，图的执行状态停在确认前。收到同一会话的确认信号才调用方案保存接口。收到拒绝时结束本次写入，商城里不会因此新建方案。</p></article>
+      </div>
+    </section>
+
     <section class="case-section" aria-labelledby="insurance-demo-title">
       <h2 id="insurance-demo-title">我会用一段对话来介绍它</h2>
       <p>我会先指定一款医疗险，问免赔额，再点开引用看完整条款。接着把需求改成预算内的保障组合，看看它查了哪些候选、推荐里用了哪些产品。最后分别选择确认和拒绝，沿同一个会话看两条分支如何结束。这一段能把检索、工具调用和业务写入各自负责什么讲清楚。</p>
     </section>
   </main>
-  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../../#projects">返回项目</a><a href="../../../#contact">联系我</a></footer>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../../#anxinbao">返回安心保项目卡</a><a href="../../../#contact">联系我</a></footer>
 </body>
 </html>

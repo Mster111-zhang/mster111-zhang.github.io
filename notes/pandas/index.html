@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按标签选行列，清理缺失数据，再做分组与透视。">
+  <title>Pandas 标签库 · 技术笔记 · 张艺豪</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="stylesheet" href="../../assets/portfolio.ba07276947.css">
+  <link rel="stylesheet" href="../../assets/study.a814f97102.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header"><div class="shell header-layout">
+    <a class="wordmark" href="../../"><span aria-hidden="true">ZY</span>张艺豪</a>
+    <nav aria-label="主导航"><a href="../../#note-pandas">返回笔记卡</a></nav>
+  </div></header>
+  <main class="shell study-page" id="main">
+    <header class="case-intro"><p class="eyebrow">技术笔记</p><h1>Pandas 标签库</h1><p class="lede">按标签选行列，清理缺失数据，再做分组与透视。</p></header>
+    <section class="case-section study-chapter" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">知识点与代码</h2>
+            <p class="panel-copy">用 Series 和 DataFrame 表示带标签的数据，练习从读表、选行列到处理缺失值和数据透视。</p>
+            <ul class="point-list">
+              <li><strong>表结构和索引。</strong> <code>Series</code> 有一条索引轴，<code>DataFrame</code> 有行索引与列名。<code>loc</code> 按标签定位，<code>iloc</code> 按整数位置定位。</li>
+              <li><strong>对齐和变形。</strong> 对象运算时按标签对齐。转置会互换行列，<code>concat</code> 用于按行或列拼接。拼接前先看字段、索引和缺失值。</li>
+              <li><strong>读表与清洗。</strong> <code>read_excel()</code> 可读 Excel。导入后先查 <code>shape</code>、<code>dtypes</code> 和 <code>isna()</code>，再按字段含义决定删除缺失记录还是填补。</li>
+              <li><strong>汇总与透视。</strong> 用 <code>describe()</code> 观察分布，用 <code>groupby()</code> 分组汇总。两种分类维度一起对照时，用 <code>pivot_table()</code> 明确行、列、值和聚合方式。</li>
+            </ul>
+            <h4>示例一 · 检查缺失值并选行列</h4>
+            <pre><code>import pandas as pd
+
+df = pd.DataFrame({"score": [89, None, 93]},
+                  index=["a", "b", "c"])
+print(df["score"].isna().sum())  # 1
+valid = df.dropna(subset=["score"])
+print(valid.loc["a", "score"])   # 89.0
+print(valid.iloc[0, 0])         # 89.0</code></pre>
+            <h4>示例二 · 把课次和组别汇总到一张表</h4>
+            <pre><code>import pandas as pd
+
+records = pd.DataFrame({
+    "group": ["A", "A", "A", "B", "B"],
+    "lesson": [1, 1, 2, 1, 2],
+    "score": [80, 90, 88, 76, 90],
+})
+table = records.pivot_table(index="group", columns="lesson",
+                            values="score", aggfunc="mean")
+print(table.loc["A", 1])  # 85.0</code></pre>
+    </section>
+    <section class="case-section study-chapter" aria-labelledby="review-title">
+      <h2 id="review-title">复习时可以核对</h2>
+      <ul class="case-list study-review"><li>索引标签和行号可能不同。对同一张表先用 loc 取标签，再用 iloc 取对应的位置。</li><li>对象参与运算时会对齐标签。两个表的标签不一致时，先确认产生缺失值的原因。</li><li>尝试把透视表的聚合方式从均值换成计数，检查某组在某节课是缺数据还是确实有较低分数。</li></ul>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#note-pandas">返回笔记卡</a></footer>
+</body>
+</html>

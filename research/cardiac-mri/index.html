@@ -15,14 +15,14 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="wordmark" href="../../"><span aria-hidden="true">ZY</span>张艺豪</a>
-      <nav aria-label="主导航"><a href="../../#projects">项目</a><a href="#comparison">病例对比</a><a href="#experiments">实验</a></nav>
+      <nav aria-label="主导航"><a href="../../#cardiac-mri">返回项目</a><a href="#comparison">病例</a><a href="#experiments">实验</a><a href="#quantification">量化</a></nav>
     </div>
   </header>
   <main class="shell" id="main">
     <header class="case-intro">
       <p class="eyebrow">硕士研究课题 · 2026 年 11 月阶段汇报</p>
-      <h1>从心脏 MRI 到心功能量化</h1>
-      <p class="lede">同一颗心脏在舒张和收缩时有不同的形态。我的研究先分出左心室、右心室和心肌，再检验这些轮廓能否支持可靠的容积、射血分数和心肌质量测量。</p>
+      <h1>基于心脏 MRI 的心肌功能评估</h1>
+      <p class="lede">我先从两期短轴 MRI 中分出左心室、右心室与心肌，再用三维掩膜计算心室容积、射血分数和心肌质量。这个课题关心一个具体问题：分割边界偏了一点，最终的功能测量会差多少？</p>
     </header>
 
     <section class="case-section" id="comparison" aria-labelledby="comparison-title" data-switcher>
@@ -52,6 +52,7 @@
       </section>
       <ul class="legend" aria-label="结构标注图例"><li><i style="--swatch:#ef5b77"></i>左心室</li><li><i style="--swatch:#fab331"></i>心肌</li><li><i style="--swatch:#3ba4cb"></i>右心室</li></ul>
       <ul class="legend" aria-label="预测误差图例"><li><i style="--swatch:#367df4"></i>漏分</li><li><i style="--swatch:#de429a"></i>多分</li><li><i style="--swatch:#f79b00"></i>类别错误</li></ul>
+      <p>阶段汇报中这个病例的两期三维 Dice 分别为 97.43% 和 93.52%。我会把误差图放在预测图旁边看：舒张以后心室腔较大，收缩后腔变小，边界的一小段偏差也可能影响对应时相的容积估计。</p>
     </section>
 
     <section class="case-section" id="experiments" aria-labelledby="experiments-title">
@@ -62,23 +63,31 @@
         <div><strong>29 组</strong><span>候选开发实验，含 4 组早期流程</span></div>
         <div><strong>92.10%</strong><span>候选模型开发验证平均 Dice</span></div>
       </div>
-      <p>基准包括 U-Net、U-Net++、TransUNet、Swin-Unet 和 nnU-Net。92.10% 来自固定随机种子下的 ACDC 开发验证集，覆盖 20 例患者、40 个三维时相。候选尚在筛选，独立测试与正式消融待完成。</p>
+      <p>基准包括 U-Net、U-Net++、TransUNet、Swin-Unet 和 nnU-Net。92.10% 来自固定随机种子（42）下的 ACDC 开发验证集，覆盖 20 例患者、40 个三维时相。当前候选在左心室、心肌、右心室上的 Dice 分别为 94.60%、90.29% 和 91.41%。独立测试与正式消融仍待完成。</p>
       <div class="detail-list">
         <article><h3>我怎样让实验可以互相比</h3><p>我先固定患者级划分，再做两期影像的预处理和位置对齐。分割结束后，把各切片的预测放回相应位置，按时相重建成三维掩膜。这样既能按病例比较结果，也保留了后面计算容积时需要的体素尺寸。</p></article>
         <article><h3>为什么保留单级 CARAFE</h3><p>我在同一骨干上比较融合、归一化、上下文和上采样等改动。旧验证记录里，基础骨干的平均 Dice 为 91.79%，只在一个解码层使用 CARAFE 后为 92.10%。这个差异用于挑选复验对象，之后还需统一协议、多随机种子和正式消融。</p></article>
-        <article><h3>怎样读横向对比</h3><p>普通基准用共同流程比较，nnU-Net 按其原生规划和训练流程单列。除看重叠程度 Dice，也看 HD95 等边界距离，并按病例检查偏差集中在哪个结构和时相。早期 4 组的空间处理方式有所变化，分别保留实验记录。</p></article>
+        <article><h3>怎样读横向对比</h3><p>普通基准使用共同流程。nnU-Net 用原生的自动规划和训练流程，在这次三维开发验证中得到 92.04%，我把它单列为参考。除看重叠程度 Dice，我也看边界距离 HD95，再按病例和时相找心肌薄壁、心尖或心室边缘的具体误差。</p></article>
       </div>
       <figure class="architecture">
         <a href="../../assets/cardiac/candidate-network.webp" aria-label="打开候选分割网络原图"><img src="../../assets/cardiac/candidate-network.webp" width="1920" height="1080" loading="lazy" alt="GN U-Net 候选网络结构，解码器由 D3 到 D2 的上采样使用单级 CARAFE"></a>
         <figcaption>当前候选在一处解码上采样中加入 CARAFE，用局部内容决定如何重组特征。点击查看网络原图。</figcaption>
       </figure>
-      <details class="expand">
-        <summary>看我怎么安排候选实验</summary>
-        <p>我把当前流程的 25 组实验分成五个方向。骨干与融合 5 组、单项机制 6 组、CARAFE 扩展 7 组、宽通道组合 5 组、损失设置 2 组，另保留 4 组早期实验记录。我先用同一开发集筛出复验候选，正式对照会使用统一的划分与评价流程。</p>
-      </details>
+      <figure class="architecture">
+        <a href="../../assets/cardiac/candidate-upsample.webp" aria-label="查看候选上采样模块原图"><img src="../../assets/cardiac/candidate-upsample.webp" width="1600" height="900" loading="lazy" alt="候选模型的卷积编码与 CARAFE 内容感知上采样模块示意"></a>
+        <figcaption>阶段汇报中的模块图。候选结构在单个解码尺度比较内容感知上采样与原上采样方案。</figcaption>
+      </figure>
+      <div class="detail-list">
+        <article><h3>25 组候选实验怎样分</h3><p>当前流程覆盖 5 组骨干与融合、6 组单项机制、7 组 CARAFE 扩展、5 组宽通道组合和 2 组损失设置。另有 4 组早期实验使用了不同的几何处理流程，单独保留为实验记录。</p></article>
+        <article><h3>为什么分数只写开发验证</h3><p>我用开发集对照各版本，再选单级 CARAFE 做进一步复验。这些记录用于选模型。后续会固定新流程的预处理、数据划分和评估指标，再做多随机种子实验、正式消融和独立测试。</p></article>
+      </div>
+      <figure class="architecture">
+        <a href="../../assets/cardiac/development-training.webp" aria-label="查看候选模型训练曲线原图"><img src="../../assets/cardiac/development-training.webp" width="1600" height="900" loading="lazy" alt="当前候选模型真实训练与验证曲线"></a>
+        <figcaption>训练记录来自阶段汇报的日志曲线。候选运行到第 204 轮，第 104 轮的权重用于这次开发验证。</figcaption>
+      </figure>
     </section>
 
-    <section class="case-section" aria-labelledby="quantification-title">
+    <section class="case-section" id="quantification" aria-labelledby="quantification-title">
       <h2 id="quantification-title">如何把轮廓变成可核对的数值</h2>
       <p>我后面最想弄清楚的是，几个像素的分割偏差最终会让容积、射血分数或心肌质量差多少。我已经参考 PULSE 的公开流程，用其官方权重跑通本机病例推理。把自己的候选模型接进去并完成全量功能验证，是我正在推进的下一步。</p>
       <div class="method-grid">
@@ -87,6 +96,19 @@
         <article><h3>核对分类与报告</h3><p>计划以 23 维功能和形态特征训练随机森林，做患者级五分类，并把计算指标、范围标记和分类结果放进结构化报告。全量评估将分别检查测量与分类的表现。</p></article>
       </div>
       <p>后续会将候选与基准模型接入同一功能计算流程复验，并推进 M&amp;Ms-2 的正式模型比较，观察跨中心数据上的误差变化。</p>
+      <div class="detail-list">
+        <article><h3>把分割误差和功能误差对应起来</h3><p>分割端用 Dice、HD95 和 ASSD 核对重叠和边界距离。功能端对同一病例的预测掩膜与人工掩膜使用同一套公式，对照容积、射血分数和心肌质量的绝对误差与偏差。后续计划用 Bland–Altman 图观察一致性，把误差较大的病例回溯到具体结构和时相。</p></article>
+        <article><h3>报告里的数值可以逐项核对</h3><p>按阶段方案，我准备把左右心室两期容积、每搏量、射血分数、心肌形态与归一化信息整理成 23 维特征。随机森林的分类与模板报告随后一起评估。心肌壁厚使用逐层等效圆环的半径差估算，报告里会将这类近似量和体积测量标明。</p></article>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="progress-title">
+      <h2 id="progress-title">阶段结果和接下来的实验</h2>
+      <ul class="case-list">
+        <li><strong>已完成</strong>　患者级划分和三维分割评估、五种基准训练、29 组候选探索，以及 ACDC 双时相病例的推理与可视化。</li>
+        <li><strong>正在推进</strong>　按 PULSE 开源流程核对分割到功能测量的接口。阶段汇报时已用官方权重完成真实病例的链路检查，全量功能评价仍在推进。</li>
+        <li><strong>后续实验</strong>　统一重训候选和基准，复验上采样效果，比较自动测量与人工掩膜的结果，再推进 M&amp;Ms-2 比较和可演示报告输出。</li>
+      </ul>
     </section>
 
     <section class="case-section" id="sources" aria-labelledby="sources-title">
@@ -97,6 +119,6 @@
       </ul>
     </section>
   </main>
-  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#projects">返回项目</a><a href="../../blog/patient-split/">相关笔记：患者级划分</a></footer>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#cardiac-mri">返回心脏 MRI 项目卡</a></footer>
 </body>
 </html>

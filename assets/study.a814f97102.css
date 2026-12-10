@@ -1,0 +1,8 @@
+.study-page { max-width: 910px; }
+.study-chapter { color: var(--muted); line-height: 1.85; }
+.study-chapter .point-list { display: grid; gap: 8px; padding-left: 22px; margin: 20px 0 26px; }
+.study-chapter h4 { color: var(--text); margin: 23px 0 8px; font-size: 1.1rem; }
+.study-chapter pre { max-width: 100%; overflow: auto; margin: 8px 0 14px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 8px; background: #101c20; color: #d3eee1; line-height: 1.65; }
+.study-chapter code { font-family: var(--mono); }
+.study-chapter .example-caption { font-size: .9rem; }
+.study-review { margin-bottom: 0; }

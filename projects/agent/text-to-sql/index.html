@@ -23,7 +23,7 @@
   <main id="main">
     <article class="shell article-shell">
       <div class="article-heading">
-        <a class="back" href="../../../projects/agent/index.html">← 返回Agent 项目</a>
+        <a class="back" href="../../../#dify-workflow">← 返回项目卡</a>
         <p class="metadata">Dify Chatflow · 个人练习</p>
         <h1>用 Dify 做自然语言查数与图表生成</h1>
         <p class="dek">我用 Dify 搭了一个简单的查数流程，把自然语言问题转成 SQL，查询 MySQL，再返回文字汇总与 ECharts 图表。</p>
@@ -46,7 +46,7 @@
       <li><strong>生成查询</strong>　我让模型把自然语言问题转为 SQL，再用代码节点提取待执行的语句。</li>
       <li><strong>执行与汇总</strong>　我在迭代节点调用 SQL 工具查询 MySQL，把返回的记录整理好，再交给模型生成文字摘要。</li>
       <li><strong>图表展示</strong>　我根据汇总结果生成 ECharts 参数，用条件分支选择折线图、柱状图或饼图。截图里用柱状图展示各年级平均分的差异。</li>
-    </ol><h2>我怎么查看一次运行</h2><p>我会先看生成的 SQL 是不是查对了分组和统计项，再看工具返回的数值。最后把文字和图表与查询结果对一遍。哪里有偏差，就回到对应节点检查输入和输出。</p></div>
+    </ol><h2>我怎么查看一次运行</h2><p>我会先看生成的 SQL 是不是查对了分组和统计项，再看工具返回的数值。最后把文字和图表与查询结果对一遍。哪里有偏差，就回到对应节点检查输入和输出。</p><h2>为什么给查数结果配图</h2><p>以年级平均成绩为例，我用文字说明比较的指标，再把年级名和平均值变成柱状图的类别和值。查询和展示分成不同节点后，修改图表类型时可以沿用已经查到的数据。</p></div>
     </article>
   </main>
   <footer id="contact" class="footer">
