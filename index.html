@@ -7,7 +7,7 @@
   <meta name="description" content="张艺豪，东北林业大学计算机技术硕士在读，关注 Agent 应用开发与心脏 MRI 研究。">
   <title>张艺豪 · 个人作品集</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="stylesheet" href="assets/home.69061ca90d.css">
+  <link rel="stylesheet" href="assets/home.00bedafb56.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -19,7 +19,6 @@
       <a href="#projects" title="项目"><span>项目</span></a>
       <a href="#notes" title="技术笔记"><span>笔记</span></a>
       <a href="#experience" title="实习"><span>实习</span></a>
-      <a href="#campus" title="校园"><span>校园</span></a>
       <a href="#contact" title="联系我"><span>联系我</span></a>
     </nav>
     <div class="sidebar-links">
@@ -39,75 +38,119 @@
             <span class="sr-only">Agent 应用开发与心脏 MRI 研究</span>
             <span class="type-text" aria-hidden="true">Agent 应用开发</span><span class="type-caret" aria-hidden="true"></span>
           </p>
-          <p class="hero-summary">东北林业大学计算机技术硕士在读，预计 2028 年毕业。关注 Agent 工作流、工具调用与证据追溯，开展心脏 MRI 分割与心肌功能评估研究。</p>
+          <p class="hero-summary">我在东北林业大学读计算机技术硕士，研究怎样从心脏 MRI 里分出心室和心肌，再把轮廓变成能核对的功能指标。我也做了保险顾问和发布归因两个 Agent 应用。</p>
           <div class="hero-actions">
-            <a class="outline primary" href="#projects">查看 Agent 项目 <span aria-hidden="true">↓</span></a>
-            <a class="outline" href="#contact">联系我</a>
+            <a class="outline primary" href="#cardiac-mri">看心脏 MRI 项目</a>
+            <a class="outline" href="#projects">查看全部项目</a>
           </div>
         </div>
 
-        <a class="hero-preview" href="projects/release-triage/">
-          <div class="agent-preview">
-            <p class="preview-label">发布异常归因 · 演示案例</p>
-            <h2>刚好发过版，<br>就是发版引起的吗？</h2>
-            <div class="preview-evidence"><span>发布配置</span><strong>支付超时仍为 1200 ms</strong></div>
-            <div class="preview-evidence"><span>服务指标</span><strong>支付 P95 从 390 → 1720 ms</strong></div>
-            <p class="preview-conclusion">证据指向下游支付服务变慢</p>
+        <article class="hero-preview mri-preview" aria-labelledby="mri-preview-title">
+          <div class="mri-preview-head">
+            <div>
+              <p class="preview-label">心脏 MRI · 硕士研究</p>
+              <h2 id="mri-preview-title">同一颗心脏的两个时相</h2>
+            </div>
+            <span class="mri-dataset">ACDC</span>
           </div>
-          <span><strong>打开免费交互演示</strong><span aria-hidden="true">↗</span></span>
-        </a>
+          <div class="mri-controls" role="group" aria-label="切换影像时相" hidden>
+            <button type="button" aria-controls="hero-mri-ed" aria-pressed="true">舒张末期 ED</button>
+            <button type="button" aria-controls="hero-mri-es" aria-pressed="false">收缩末期 ES</button>
+          </div>
+          <div class="mri-phase" id="hero-mri-ed" aria-label="舒张末期影像">
+            <figure><img src="assets/cardiac/ed-source.webp" width="390" height="390" alt="舒张末期的原始心脏 MRI 切片"><figcaption>原图</figcaption></figure>
+            <figure><img src="assets/cardiac/ed-model.webp" width="390" height="390" alt="同一舒张末期切片的模型分割，标出心室和心肌"><figcaption>模型分割</figcaption></figure>
+          </div>
+          <div class="mri-phase" id="hero-mri-es" aria-label="收缩末期影像" hidden>
+            <figure><img src="assets/cardiac/es-source.webp" width="390" height="390" alt="收缩末期的原始心脏 MRI 切片"><figcaption>原图</figcaption></figure>
+            <figure><img src="assets/cardiac/es-model.webp" width="390" height="390" alt="同一收缩末期切片的模型分割，标出心室和心肌"><figcaption>模型分割</figcaption></figure>
+          </div>
+          <ul class="mri-key" aria-label="分割颜色图例">
+            <li><i class="mri-lv"></i>左心室</li><li><i class="mri-myo"></i>心肌</li><li><i class="mri-rv"></i>右心室</li>
+          </ul>
+          <div class="mri-preview-foot">
+            <a href="#cardiac-mri">查看病例与实验过程</a>
+            <button type="button" class="mri-auto" hidden>暂停轮播</button>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">
       <div class="shell">
         <h2 id="about-title" class="section-title">关于我</h2>
-        <div class="about-grid">
-          <article class="panel">
-            <h3>教育背景</h3>
-            <div class="timeline">
-              <div class="education-item">
-                <strong>东北林业大学</strong>
-                <p>计算机技术 · 硕士在读</p>
-                <p>预计 2028 年毕业</p>
-              </div>
-              <div class="education-item">
-                <strong>黑龙江工程学院</strong>
-                <p>智能科学与技术 · 本科</p>
-                <p>2021.09–2025.06</p>
-              </div>
-            </div>
-          </article>
-          <article class="panel">
-            <h3>技术方向</h3>
-            <ul class="point-list">
-              <li><strong>Agent 应用</strong>　状态管理、条件路由、工具参数校验与证据引用追溯。</li>
-              <li><strong>医学影像</strong>　对比分割模型和边界误差，探索从分割结果估算心室功能。</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>技术栈</h3>
-            <dl class="skill-groups">
-              <div><dt>Agent 开发</dt><dd>Python、LangGraph、FastAPI、SQLite</dd></div>
-              <div><dt>大模型基础</dt><dd>提示词设计、RAG 流程与评估；学习过 Dify、LangChain</dd></div>
-              <div><dt>科研实验</dt><dd>Python、PyTorch、医学影像分割</dd></div>
-              <div><dt>后端开发</dt><dd>Java、Spring Boot、MySQL、Redis</dd></div>
-              <div><dt>开发环境</dt><dd>Linux、Docker Compose</dd></div>
-            </dl>
-          </article>
-          <article class="panel">
-            <h3>证书与校园经历</h3>
-            <p class="panel-copy">软件设计师（软考中级）、CET-4。获校内奖学金，曾任院资助发展中心部长、本科校健美社团社长。</p>
-          </article>
+        <div class="about-story">
+          <p>我是张艺豪。本科在黑龙江工程学院读智能科学与技术，现在在东北林业大学读计算机技术硕士。读研以后，我有时候一天都在和图像、代码还有实验结果打交道。看到一张分割图，能说清它哪儿分得好、哪儿还差一点，比看到一个更高的分数更让我有成就感。</p>
+          <p>学新东西时，我喜欢先做个小例子。知道它为什么能跑起来，再试着改一下输入，看看结果会怎么变。项目做不下去的时候，我会先记下卡在哪一步，隔一会儿回来看，或者找同学把问题讲一遍。很多时候说着说着，就知道下一步该查哪儿了。</p>
         </div>
+        <section class="campus-section" id="campus" aria-labelledby="campus-title">
+          <h3 id="campus-title">校园与生活</h3>
+          <p class="campus-lede">我一坐下来做东西就容易忘了时间。所以平时忙完一段，我会给自己找点能离开屏幕的事情做。训练、吃饭、散步，都是我喜欢的校园日常。</p>
+          <div class="campus-grid">
+            <article class="panel campus-card">
+              <h4>训练让我换个脑子</h4>
+              <p>去健身房时，前几组脑子里可能还在想实验。练开了，就会开始在意动作做得稳不稳、发力顺不顺。练完出来，肩膀松了，人也清醒一点。</p>
+              <p>我喜欢把进步往长一点看。有些动作第一次做很别扭，过阵子再做，能感觉比以前顺。那种变化挺小，但我能感受到。</p>
+            </article>
+            <article class="panel campus-card">
+              <h4>和同学把事说开</h4>
+              <p>和同学一起做事，我比较习惯直接说碰到什么问题，也会先听听对方想怎么做。遇上意见不一样，我们可以先试一小步，再一起看结果。</p>
+              <p>以前我在院资助发展中心和校健美社团做过事，也当过负责人。这些经历让我知道，约时间、分好手上的事、及时说明变化，很多时候比开长会更管用。事情做完，一起吃顿饭、聊聊最近在忙什么，也挺开心。</p>
+            </article>
+            <article class="panel campus-card">
+              <h4>忙完就认真休息</h4>
+              <p>我有时会在吃完饭之后绕校园走一圈，看看天色变暗，顺便想清楚明天先做什么。遇到一晚上都没弄明白的问题，就记两行留给明天，先把电脑合上。</p>
+              <p>我挺喜欢现在这种日子。有能投入进去的事，也有人可以约着聊会儿天、练会儿。哪怕只把手头一小件事理顺，晚上出去吹吹风，也觉得这一天过得不错。</p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="shell">
         <h2 id="projects-title" class="section-title">代表项目</h2>
-        <div class="project-index-links" aria-label="在本页查看项目"><a href="#anxinbao">安心保</a><a href="#agent-demo">发布归因</a><a href="#cardiac-mri">心脏 MRI</a><a href="#dify-workflow">Dify</a><a href="#engineering">其他工程项目</a><a href="#notes">技术笔记</a></div>
+        <div class="project-index-links" aria-label="在本页查看项目"><a href="#cardiac-mri">心脏 MRI</a><a href="#anxinbao">安心保</a><a href="#agent-demo">发布归因</a><a href="#dify-workflow">Dify</a><a href="#engineering">其他工程项目</a><a href="#notes">技术笔记</a></div>
         <div class="project-stack">
+          <article id="cardiac-mri" class="panel project">
+            <header class="project-header"><p>硕士研究课题</p><p>进行中</p></header>
+            <h3>基于心脏 MRI 的心肌功能评估方法研究与实现</h3>
+            <p class="project-lead">从心脏 MRI 中分割左心室、右心室和心肌。我重点比较模型在心肌薄壁和心室边界上的表现，再用分割结果估算心室容积与射血分数。</p>
+            <div class="project-tags"><span>Python</span><span>PyTorch</span><span>U-Net</span><span>ACDC</span><span>Dice / HD95</span></div>
+            <figure class="project-figure">
+              <a href="assets/cardiac-mri-comparison.png" data-preview aria-label="放大心脏 MRI 分割对比图">
+                <img src="assets/cardiac-mri-comparison.png" width="1405" height="645" loading="lazy" alt="同一心脏 MRI 切片的原始影像、人工标注与模型预测对比">
+              </a>
+              <figcaption>同一验证切片的原图、人工标注和预测结果。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+            </figure>
+            <div class="project-outcome"><strong>当前进展</strong><span>完成五类模型的首轮基准训练与验证，已实现预测可视化、实验报告导出及心功能计算原型。</span></div>
+            <section class="project-details">
+              <h4>我怎么比较分割模型</h4>
+              <ul class="point-list">
+                <li>统一影像预处理、空间几何对齐和患者级数据划分，用同一实验流程对比模型。</li>
+                <li>围绕改良 U-Net 探索内容感知上采样与多尺度语义融合，开展结构筛选和模块对照。</li>
+                <li>用 Dice、HD95 和逐病例误差评估分割，已开发心室容积与射血分数计算原型。</li>
+                <li>后续计划参考 PULSE 提取 23 维指标，开展患者级五分类，并生成带异常标记的结构化报告。</li>
+                <li>规划 M&amp;Ms-2、Sunnybrook 外部验证及 CAMUS 少样本适配。</li>
+              </ul>
+              <p class="panel-copy">我先固定患者级的数据划分，把切片预测放回原始位置再做三维评估。在 20 例、40 个时相的 ACDC 开发验证里，我用 Dice 看重叠程度，用 HD95 看边界偏差。基础骨干平均 Dice 为 91.79%，加入单级 CARAFE 的候选为 92.10%。我先用这组开发结果挑复验对象，后续再用统一协议做正式消融和独立测试。</p>
+              <div class="gallery">
+                <figure class="project-figure">
+                  <a href="assets/cardiac/validation-slice.webp" data-preview aria-label="放大另一张心脏 MRI 切片的误差对照"><img src="assets/cardiac/validation-slice.webp" width="1600" height="872" loading="lazy" alt="一张舒张末期切片的原图、人工标注、模型预测与误差"></a>
+                  <figcaption>另外一张 ACDC 舒张末期切片及误差图。图上的分数属于这一切片示例。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <a href="assets/cardiac/candidate-network.webp" data-preview aria-label="放大候选分割网络结构图"><img src="assets/cardiac/candidate-network.webp" width="1920" height="1080" loading="lazy" alt="带单级 CARAFE 的 GN U-Net 候选网络结构"></a>
+                  <figcaption>我在候选 U-Net 的一处解码上采样中加入 CARAFE，用局部内容重组特征。</figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="project-details">
+              <h4>我怎么把轮廓转成功能指标</h4>
+              <p class="panel-copy">我用舒张末期和收缩末期的三维掩膜及体素尺寸换算心室容积。两期容积的差是每搏量，再除以舒张末期容积就得到射血分数。下一步把预测掩膜算出的指标和人工掩膜算出的指标逐例对照，想弄清楚哪一块边界分偏了最影响实际测量。</p>
+            </section>
+          </article>
+
           <article id="anxinbao" class="panel project">
             <header class="project-header"><p>Agent 应用开发</p><p>参考课程架构 · 独立实现顾问后端</p></header>
             <div class="insurance-layout">
@@ -156,45 +199,6 @@
             </section>
           </article>
 
-          <article id="cardiac-mri" class="panel project">
-            <header class="project-header"><p>硕士研究课题</p><p>进行中</p></header>
-            <h3>基于心脏 MRI 的心肌功能评估方法研究与实现</h3>
-            <p class="project-lead">从心脏 MRI 中分割左心室、右心室和心肌。我重点比较模型在心肌薄壁和心室边界上的表现，再用分割结果估算心室容积与射血分数。</p>
-            <div class="project-tags"><span>Python</span><span>PyTorch</span><span>U-Net</span><span>ACDC</span><span>Dice / HD95</span></div>
-            <figure class="project-figure">
-              <a href="assets/cardiac-mri-comparison.png" data-preview aria-label="放大心脏 MRI 分割对比图">
-                <img src="assets/cardiac-mri-comparison.png" width="1405" height="645" loading="lazy" alt="同一心脏 MRI 切片的原始影像、人工标注与模型预测对比">
-              </a>
-              <figcaption>同一验证切片的原图、人工标注和预测结果。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
-            </figure>
-            <div class="project-outcome"><strong>当前进展</strong><span>完成五类模型的首轮基准训练与验证，已实现预测可视化、实验报告导出及心功能计算原型。</span></div>
-            <section class="project-details">
-              <h4>我怎么比较分割模型</h4>
-              <ul class="point-list">
-                <li>统一影像预处理、空间几何对齐和患者级数据划分，用同一实验流程对比模型。</li>
-                <li>围绕改良 U-Net 探索内容感知上采样与多尺度语义融合，开展结构筛选和模块对照。</li>
-                <li>用 Dice、HD95 和逐病例误差评估分割，已开发心室容积与射血分数计算原型。</li>
-                <li>后续计划参考 PULSE 提取 23 维指标，开展患者级五分类，并生成带异常标记的结构化报告。</li>
-                <li>规划 M&amp;Ms-2、Sunnybrook 外部验证及 CAMUS 少样本适配。</li>
-              </ul>
-              <p class="panel-copy">我先固定患者级的数据划分，把切片预测放回原始位置再做三维评估。在 20 例、40 个时相的 ACDC 开发验证里，我用 Dice 看重叠程度，用 HD95 看边界偏差。基础骨干平均 Dice 为 91.79%，加入单级 CARAFE 的候选为 92.10%。我先用这组开发结果挑复验对象，后续再用统一协议做正式消融和独立测试。</p>
-              <div class="gallery">
-                <figure class="project-figure">
-                  <a href="assets/cardiac/validation-slice.webp" data-preview aria-label="放大另一张心脏 MRI 切片的误差对照"><img src="assets/cardiac/validation-slice.webp" width="1600" height="872" loading="lazy" alt="一张舒张末期切片的原图、人工标注、模型预测与误差"></a>
-                  <figcaption>另外一张 ACDC 舒张末期切片及误差图。图上的分数属于这一切片示例。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
-                </figure>
-                <figure class="project-figure">
-                  <a href="assets/cardiac/candidate-network.webp" data-preview aria-label="放大候选分割网络结构图"><img src="assets/cardiac/candidate-network.webp" width="1920" height="1080" loading="lazy" alt="带单级 CARAFE 的 GN U-Net 候选网络结构"></a>
-                  <figcaption>我在候选 U-Net 的一处解码上采样中加入 CARAFE，用局部内容重组特征。</figcaption>
-                </figure>
-              </div>
-            </section>
-            <section class="project-details">
-              <h4>我怎么把轮廓转成功能指标</h4>
-              <p class="panel-copy">我用舒张末期和收缩末期的三维掩膜及体素尺寸换算心室容积。两期容积的差是每搏量，再除以舒张末期容积就得到射血分数。下一步把预测掩膜算出的指标和人工掩膜算出的指标逐例对照，想弄清楚哪一块边界分偏了最影响实际测量。</p>
-            </section>
-          </article>
-
           <article id="dify-workflow" class="panel project">
             <header class="project-header"><p>Dify 工作流</p><p>个人练习</p></header>
             <h3>用 Dify 做自然语言查数与图表生成</h3>
@@ -238,109 +242,210 @@
     <section id="notes" class="section" aria-labelledby="notes-title">
       <div class="shell">
         <h2 id="notes-title" class="section-title">技术笔记</h2>
-        <p class="note-intro">这是我整理的深度学习基础笔记。从 Python 和 NumPy 处理输入，接着看 PyTorch 的 DNN、CNN，最后用 Matplotlib 看结果、用 Pandas 整理数据。</p>
+        <p class="note-intro">这是我整理的深度学习基础笔记。我按上手的顺序记录概念、常用操作和小例子，复习时可以直接回到具体章节。</p>
         <div class="project-index-links note-index" aria-label="深度学习笔记目录"><a href="#note-python">Python</a><a href="#note-numpy">NumPy</a><a href="#note-dnn">DNN</a><a href="#note-cnn">CNN</a><a href="#note-matplotlib">Matplotlib</a><a href="#note-pandas">Pandas</a></div>
         <div class="notes-grid">
           <article class="panel note-card" id="note-python">
             <h3>Python 基础</h3>
-            <p class="panel-copy">我从类型、判断和循环入手，再把重复的处理封装成函数。做数据预处理时，这些基础语法常用来筛样本、记录标签和检查输入。</p>
+            <p class="panel-copy">从变量、基本类型和输出入手，依次练习条件、循环、容器、函数和类。</p>
             <ul class="point-list">
-              <li>字符串、数字和布尔值可以转换。条件判断前先确认类型，例如 <code>bool("0")</code> 为真，因为它是非空字符串。</li>
-              <li>列表适合按顺序存样本，字典适合用编号查属性，集合适合去重，元组常用来表示固定的结构。</li>
-              <li>用函数声明输入和返回值。筛选与转换步骤很短时，用列表推导式写清楚保留条件。</li>
+              <li><strong>类型与判断。</strong> 字符串、整数、浮点数和布尔值有各自的运算规则。<code>int("0")</code> 得到数字 0，<code>bool("0")</code> 得到真，因为字符串非空。用 <code>if</code>、<code>elif</code>、<code>else</code> 表达互斥分支。</li>
+              <li><strong>容器的选法。</strong> 列表可变且有顺序，元组常用于固定结构。集合适合去重和成员判断，字典按键存取。循环字典时，用 <code>items()</code> 同时拿到键和值。</li>
+              <li><strong>循环与函数。</strong> <code>break</code> 提前结束循环，<code>continue</code> 跳过当前一轮。把筛选规则放进函数，用默认参数给出通常的取值，调用时可以用参数名说明意图。</li>
+              <li><strong>类和继承。</strong> 在 <code>__init__</code> 保存实例属性，用 <code>self</code> 访问。子类可以通过 <code>super()</code> 复用父类初始化，也可以重写方法。</li>
             </ul>
-            <pre><code>samples = {"a": 83, "b": 61, "c": 76}
-passed = [name for name, score in samples.items()
-          if score &gt;= 70]
-print(passed)  # ['a', 'c']</code></pre>
+            <h4>示例一 · 用函数筛选分数</h4>
+            <pre><code>def passed_ids(scores, threshold=60):
+    return [student for student, score in scores.items()
+            if score &gt;= threshold]
+
+scores = {"a": 83, "b": 61, "c": 76}
+print(passed_ids(scores, threshold=70))  # ['a', 'c']</code></pre>
+            <h4>示例二 · 用子类扩展对象行为</h4>
+            <pre><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def describe(self):
+        return self.name
+
+class GroupMember(Student):
+    def __init__(self, name, group):
+        super().__init__(name)
+        self.group = group
+
+    def describe(self):
+        return f"{super().describe()}，第 {self.group} 组"
+
+print(GroupMember("小周", 2).describe())</code></pre>
           </article>
           <article class="panel note-card" id="note-numpy">
             <h3>NumPy 数组库</h3>
-            <p class="panel-copy">我看 NumPy 数组时先看 <code>shape</code>、<code>ndim</code> 和 <code>dtype</code>。在影像任务里，先确认轴代表什么，再决定该沿哪个轴聚合或变形。</p>
+            <p class="panel-copy">先认识形状和类型，再练创建、索引、变形、广播和聚合。做每一步时，可以先猜输出形状，再用打印结果验证。</p>
             <ul class="point-list">
-              <li><code>arange</code>、<code>zeros</code>、<code>reshape</code> 用来快速建小样例。<code>transpose</code> 调换轴的顺序，<code>concatenate</code> 沿已有轴拼接。</li>
-              <li>基本切片通常返回共享数据的视图。要独立修改一块数据时，对切片用 <code>copy()</code>。</li>
-              <li>广播从末尾的维度开始比，长度相同或其中一个为 1 才能自动扩展。二维数组的 <code>mean(axis=0)</code> 会沿行聚合，每列留一个均值。</li>
+              <li><strong>创建与形状。</strong> 从 <code>shape</code>、<code>ndim</code>、<code>dtype</code> 看清数组。<code>array</code> 从序列构造，<code>arange</code> 按步长生成序列，<code>zeros</code> 生成指定形状的零数组。</li>
+              <li><strong>索引与内存。</strong> <code>a[i, j]</code> 取元素，切片取一段，整数数组可做花式索引。基本切片通常共享原数组的数据，要独立修改先 <code>copy()</code>。直接赋值只会让名称指向同一对象。</li>
+              <li><strong>变形与拼接。</strong> <code>reshape</code> 改形状但保持元素总数，<code>transpose</code> 换轴，<code>concatenate</code> 沿已有轴拼接，<code>split</code> 沿指定轴分组。</li>
+              <li><strong>运算和统计。</strong> <code>*</code> 做逐元素乘法，<code>@</code> 做矩阵乘法。广播从最后一维对齐，长度相等或一方为 1 才能扩展。<code>mean(axis=0)</code> 在二维表中按列求平均，布尔数组可做筛选。</li>
             </ul>
+            <h4>示例一 · 看清视图和副本</h4>
             <pre><code>import numpy as np
 
-scores = np.arange(6).reshape(2, 3)
-offset = np.array([10, 20, 30])
-print((scores + offset).mean(axis=0))
-# [11.5 22.5 33.5]</code></pre>
+arr = np.arange(6).reshape(2, 3)
+column = arr[:, 0]
+column[0] = 99
+copy = arr[:, 0].copy()
+copy[0] = -1
+print(arr[0, 0])  # 99
+print(arr.T.shape)  # (3, 2)</code></pre>
+            <h4>示例二 · 广播、筛选与按轴聚合</h4>
+            <pre><code>import numpy as np
+
+scores = np.array([[82, 75, 91], [68, 90, 85]])
+adjusted = scores + np.array([2, 0, 1])
+print(adjusted[adjusted &gt;= 85])  # [92 90 86]
+print(adjusted.mean(axis=0))  # [77.  82.5 89. ]</code></pre>
           </article>
           <article class="panel note-card" id="note-dnn">
             <h3>深度神经网络（DNN）</h3>
-            <p class="panel-copy">我用 PyTorch 的张量、全连接层和激活函数理解训练循环。把手写数字识别的图像展平后送入全连接网络，输出对应十个类别的分数。</p>
+            <p class="panel-copy">用张量表示数据，用全连接层和激活函数搭基础网络，从前向计算一路看到梯度、参数更新、评估和保存。</p>
             <ul class="point-list">
-              <li>先划分训练和评估数据，确认批次中的输入、标签与模型在同一个设备上。用 <code>DataLoader</code> 按批取样本。</li>
-              <li>每批先清梯度，再做前向传播、计算损失、反向传播和参数更新。一个 epoch 表示训练集被完整遍历一次。</li>
-              <li>评估时切换到 <code>model.eval()</code>，在 <code>torch.no_grad()</code> 下计算指标，单独观察泛化表现。</li>
+              <li><strong>张量和设备。</strong> 张量有形状、数据类型和设备。模型和输入放在同一设备上。多分类的类别编号通常用 <code>torch.long</code> 保存。</li>
+              <li><strong>模型参数与训练设置。</strong> 线性层的权重和偏置由训练更新。学习率、批量大小、层宽和轮数是在训练前设定的。非线性激活让多层网络能拟合更复杂的关系。</li>
+              <li><strong>批次与梯度。</strong> <code>DataLoader</code> 按批读取样本。每批依次清梯度、做前向、算损失、反向传播、更新参数。整轮遍历训练数据算一个 epoch。全批量与小批量的区别是每次更新用的数据量。</li>
+              <li><strong>评估与复现。</strong> 训练和测试数据分开。评估用 <code>model.eval()</code> 和 <code>torch.no_grad()</code>，保存时用 <code>state_dict()</code> 记录参数，加载到相同结构后再评估。</li>
             </ul>
-            <pre><code>model.train()
-for inputs, labels in train_loader:
+            <h4>示例一 · 走一次小批量回归训练</h4>
+            <pre><code>import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+
+x = torch.linspace(-1, 1, 24).reshape(-1, 1)
+y = 2 * x + 0.5
+loader = DataLoader(TensorDataset(x, y), batch_size=6)
+model = nn.Sequential(nn.Linear(1, 8), nn.ReLU(), nn.Linear(8, 1))
+optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
+
+model.train()
+for inputs, targets in loader:
     optimizer.zero_grad()
-    logits = model(inputs)
-    loss = criterion(logits, labels)
+    loss = nn.functional.mse_loss(model(inputs), targets)
     loss.backward()
-    optimizer.step()</code></pre>
-          </article>
-          <article class="panel note-card" id="note-cnn">
-            <h3>卷积神经网络（CNN）</h3>
-            <p class="panel-copy">我把 CNN 的重点记在空间结构上。卷积用同一组权重扫过不同位置，提取局部特征。输入写成 <code>N, C, H, W</code>，我先拆开检查批量、通道、高和宽。</p>
-            <ul class="point-list">
-              <li>卷积核大小、步幅和填充决定输出高宽。输出通道数对应滤波器数量。</li>
-              <li>池化压缩空间尺寸。<code>3×3</code> 卷积在步幅 1、填充 1 时保留高宽，随后 <code>2×2</code> 最大池化可以把偶数尺寸减半。</li>
-              <li>从 LeNet 到 AlexNet 可以看网络如何加深。GoogLeNet 用并行分支组合特征，ResNet 用残差连接传递信息。</li>
-            </ul>
+    optimizer.step()
+
+model.eval()
+with torch.no_grad():
+    print(model(torch.tensor([[0.5]])).shape)  # [1, 1]</code></pre>
+            <h4>示例二 · 手写数字分类的输入和输出</h4>
             <pre><code>import torch
 from torch import nn
 
-x = torch.zeros(4, 1, 28, 28)
+classifier = nn.Sequential(
+    nn.Flatten(), nn.Linear(784, 64),
+    nn.ReLU(), nn.Linear(64, 10),
+)
+images = torch.zeros(4, 1, 28, 28)
+labels = torch.tensor([0, 1, 2, 3])
+logits = classifier(images)
+loss = nn.CrossEntropyLoss()(logits, labels)
+print(logits.shape, loss.ndim)  # [4, 10]，标量损失</code></pre>
+            <p class="example-caption">这里用占位图像检查维度。做十分类时，交叉熵直接接收模型输出的 logits 和类别编号。</p>
+          </article>
+          <article class="panel note-card" id="note-cnn">
+            <h3>卷积神经网络（CNN）</h3>
+            <p class="panel-copy">我先沿着输入和输出推卷积层的形状，再对照 LeNet-5、AlexNet、GoogLeNet 和 ResNet 看结构怎样演进。</p>
+            <ul class="point-list">
+              <li><strong>局部感受野与权重共享。</strong> 卷积核在图像的多个位置重复使用同一组参数，提取边缘、纹理等局部特征。多通道输入时，每个滤波器会综合各输入通道。</li>
+              <li><strong>形状变换。</strong> PyTorch 常用 <code>N, C, H, W</code>。膨胀率为 1 时，每个空间轴的输出长度是 <code>floor((N + 2P - K) / S) + 1</code>，其中 <code>N</code> 是该轴的输入长度，<code>P</code> 是填充，<code>K</code> 是卷积核，<code>S</code> 是步幅。</li>
+              <li><strong>池化和分类头。</strong> 最大池化为每个局部窗口保留最大响应，减少特征图的空间尺寸。接入全连接层前检查 <code>Flatten</code> 后的特征数。</li>
+              <li><strong>典型网络。</strong> LeNet-5 串联卷积、池化与全连接。AlexNet 使用更深的卷积结构。GoogLeNet 用 Inception 分支并行提取多尺度特征。ResNet 让变换结果与捷径分支相加。</li>
+            </ul>
+            <h4>示例一 · 检查卷积和池化的输出形状</h4>
+            <pre><code>import torch
+from torch import nn
+
+batch = torch.zeros(4, 1, 28, 28)
 conv = nn.Conv2d(1, 8, kernel_size=3, padding=1)
-pool = nn.MaxPool2d(2)
-print(pool(conv(x)).shape)  # [4, 8, 14, 14]</code></pre>
+pool = nn.MaxPool2d(kernel_size=2)
+features = conv(batch)
+print(features.shape)        # [4, 8, 28, 28]
+print(pool(features).shape)  # [4, 8, 14, 14]</code></pre>
+            <h4>示例二 · 同尺寸的残差连接</h4>
+            <pre><code>import torch
+from torch import nn
+
+block = nn.Sequential(
+    nn.Conv2d(8, 8, 3, padding=1),
+    nn.ReLU(),
+    nn.Conv2d(8, 8, 3, padding=1),
+)
+x = torch.randn(2, 8, 14, 14)
+result = torch.relu(x + block(x))
+print(result.shape)  # [2, 8, 14, 14]</code></pre>
+            <p class="example-caption">相加前两条分支的形状要一致。遇到通道数或步幅变化，可以用带匹配步幅的 <code>1×1</code> 卷积对齐捷径分支。</p>
           </article>
           <article class="panel note-card" id="note-matplotlib">
             <h3>Matplotlib 绘图库</h3>
-            <p class="panel-copy">我把 <code>Figure</code> 当成整张画布，把每个 <code>Axes</code> 当成其中一幅图。对照训练曲线和影像时，用子图能让不同结果共享清楚的阅读顺序。</p>
+            <p class="panel-copy">从一张图开始，逐步练习多条曲线、多子图和不同图表。我的习惯是先决定图要回答什么问题，再设置轴、图例和输出格式。</p>
             <ul class="point-list">
-              <li>用 <code>plot</code> 看连续变化、<code>bar</code> 比类别、<code>scatter</code> 看关系、<code>imshow</code> 看二维网格或影像。</li>
-              <li>多条曲线要标明图例，坐标轴写清迭代轮次、指标和单位。横向对照时先核对坐标范围。</li>
-              <li>用 <code>savefig</code> 导出图，保存前检查文字、图例和色条是否完整。</li>
+              <li><strong>图窗与坐标轴。</strong> <code>Figure</code> 是整张画布，<code>Axes</code> 是实际绘图区域。快速画图可以用 <code>pyplot</code>，有多幅子图时用 <code>fig, ax = plt.subplots()</code> 显式操作各轴。</li>
+              <li><strong>多曲线和子图。</strong> 一幅轴可以叠多条线并加图例。要分开比较时，设定子图网格，按行列访问需要的轴。</li>
+              <li><strong>按用途选图。</strong> 折线适合变化趋势，散点适合看变量关系，条形图适合类别比较，直方图适合看分布，<code>imshow</code> 用于显示规则网格。</li>
+              <li><strong>格式与导出。</strong> 补齐标题、坐标名称、单位和图例。比较两幅图前留意坐标上下限。用 <code>savefig</code> 保存，确认文字和色条有没有被裁掉。</li>
             </ul>
+            <h4>示例一 · 在同一画布画训练与验证曲线</h4>
             <pre><code>import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots()
-ax.plot([1, 2, 3], [0.81, 0.68, 0.59])
-ax.set(xlabel="Epoch", ylabel="Loss")
+epochs = [1, 2, 3, 4]
+ax.plot(epochs, [0.86, 0.67, 0.52, 0.43], label="Train")
+ax.plot(epochs, [0.92, 0.76, 0.69, 0.65], label="Validation")
+ax.set(xlabel="Epoch", ylabel="Loss", title="Learning curves")
+ax.legend()
+ax.grid(alpha=0.3)
 fig.savefig("loss.png", dpi=160, bbox_inches="tight")</code></pre>
+            <h4>示例二 · 网格图与分布图并排</h4>
+            <pre><code>import matplotlib.pyplot as plt
+
+grid = [[1, 2, 3], [2, 4, 6]]
+fig, (left, right) = plt.subplots(1, 2, figsize=(8, 3))
+im = left.imshow(grid, cmap="viridis")
+fig.colorbar(im, ax=left)
+right.hist([v for row in grid for v in row], bins=4)
+left.set_title("Grid")
+right.set(xlabel="Value", ylabel="Count", title="Distribution")
+fig.tight_layout()
+plt.show()</code></pre>
           </article>
           <article class="panel note-card" id="note-pandas">
             <h3>Pandas 标签库</h3>
-            <p class="panel-copy">我用 <code>Series</code> 表示一列带标签的数据，用 <code>DataFrame</code> 表示整张表。先核对行索引、列名和类型，再筛选样本、处理空值和做统计。</p>
+            <p class="panel-copy">用 Series 和 DataFrame 表示带标签的数据，练习从读表、选行列到处理缺失值和数据透视。</p>
             <ul class="point-list">
-              <li><code>loc</code> 按标签取行列，<code>iloc</code> 按位置取行列。两者在索引被更改后尤其容易混淆。</li>
-              <li>用 <code>isna</code> 找缺失值，再根据业务含义选择 <code>dropna</code> 或 <code>fillna</code>。</li>
-              <li>合并病例或实验表时，先检查编号是否唯一、能否对应上，合并后再核对行数和空值。</li>
+              <li><strong>表结构和索引。</strong> <code>Series</code> 有一条索引轴，<code>DataFrame</code> 有行索引与列名。<code>loc</code> 按标签定位，<code>iloc</code> 按整数位置定位。</li>
+              <li><strong>对齐和变形。</strong> 对象运算时按标签对齐。转置会互换行列，<code>concat</code> 用于按行或列拼接。拼接前先看字段、索引和缺失值。</li>
+              <li><strong>读表与清洗。</strong> <code>read_excel()</code> 可读 Excel。导入后先查 <code>shape</code>、<code>dtypes</code> 和 <code>isna()</code>，再按字段含义决定删除缺失记录还是填补。</li>
+              <li><strong>汇总与透视。</strong> 用 <code>describe()</code> 观察分布，用 <code>groupby()</code> 分组汇总。两种分类维度一起对照时，用 <code>pivot_table()</code> 明确行、列、值和聚合方式。</li>
             </ul>
+            <h4>示例一 · 检查缺失值并选行列</h4>
             <pre><code>import pandas as pd
 
-df = pd.DataFrame({"score": [0.89, None, 0.93]},
+df = pd.DataFrame({"score": [89, None, 93]},
                   index=["a", "b", "c"])
+print(df["score"].isna().sum())  # 1
 valid = df.dropna(subset=["score"])
-print(round(valid.loc[:, "score"].mean(), 2))  # 0.91</code></pre>
-          </article>
-        </div>
-        <p class="note-credit">整理参考 Bilibili「爆肝杰哥」的 Python 与 PyTorch 深度学习讲义和配套 Notebook。页面示例按各节主题重新编写。</p>
-        <div class="about-grid note-related">
-          <article class="panel">
-            <h3>医学影像为什么要按患者划分</h3>
-            <p class="panel-copy">同一人的相邻切片往往很像。我先分患者，再将两期影像和切片归到对应集合，避免模型在验证时遇到训练中见过的患者。汇报结果也按病例核对，便于回看偏差出在哪里。</p>
-          </article>
-          <article class="panel">
-            <h3>我怎么理解 Agent 工作流</h3>
-            <p class="panel-copy">节点处理一步任务，状态记住上一步得到了什么，条件边决定下一步去哪。做工具调用时，我喜欢沿着状态看哪些信息来自工具、哪些文字由模型生成。</p>
+print(valid.loc["a", "score"])   # 89.0
+print(valid.iloc[0, 0])         # 89.0</code></pre>
+            <h4>示例二 · 把课次和组别汇总到一张表</h4>
+            <pre><code>import pandas as pd
+
+records = pd.DataFrame({
+    "group": ["A", "A", "A", "B", "B"],
+    "lesson": [1, 1, 2, 1, 2],
+    "score": [80, 90, 88, 76, 90],
+})
+table = records.pivot_table(index="group", columns="lesson",
+                            values="score", aggfunc="mean")
+print(table.loc["A", 1])  # 85.0</code></pre>
           </article>
         </div>
       </div>
@@ -363,30 +468,6 @@ print(round(valid.loc[:, "score"].mean(), 2))  # 0.91</code></pre>
             <p class="muted">在校实习生 · 智慧停车系统</p>
             <p class="panel-copy">参与智慧停车系统开发，按 MVC 分离页面、业务逻辑和数据访问。涉及多步写入的业务使用 MySQL 事务维护一致性。</p>
             <div class="project-tags"><span>Spring Boot</span><span>MySQL</span><span>JSP</span><span>百度地图 SDK</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="campus" aria-labelledby="campus-title">
-      <div class="shell">
-        <h2 id="campus-title" class="section-title">校园与生活</h2>
-        <p class="campus-lede">平时我在电脑前待得挺久。忙完一段，去练会儿、跟同学吃个饭，或者在校园里走走，对我来说就是挺舒服的一天。</p>
-        <div class="campus-grid">
-          <article class="panel campus-card">
-            <h3>去练一会儿</h3>
-            <p>坐久了，我就想去健身房活动一下。刚进去脑子里可能还在想实验跑得怎么样，练到后面，注意力就回到眼前这一组了。哪怕当天状态一般，练完出来也会松快不少。</p>
-            <p>我喜欢那种慢慢有进步的感觉。之前觉得吃力的动作，过一段时间能做得稳一点，就挺有成就感。</p>
-          </article>
-          <article class="panel campus-card">
-            <h3>和同学有话直说</h3>
-            <p>我喜欢和同学待在一起的那种轻松劲儿。碰到问题就直接问，能搭把手的时候就搭一把。忙完手头的事，还可以一起吃个饭，聊聊最近在折腾什么。</p>
-            <p>在院资助发展中心和校健美社团带活动的时候，我也习惯先听听大家的想法。事情说开了，分工和时间定下来，配合起来就顺很多。</p>
-          </article>
-          <article class="panel campus-card">
-            <h3>也给自己留点空</h3>
-            <p>有时忙到晚上，我会把手头卡住的问题记下来，合上电脑，出门走一圈。路上吹吹风，脑子没那么紧绷了，第二天回来也更有耐心从头看一遍。</p>
-            <p>我挺享受这种有张有弛的校园生活。做项目时认真做，有空就认真休息。一天里有点进展，也有点自己喜欢的事，我就觉得过得不错。</p>
           </article>
         </div>
       </div>
@@ -473,6 +554,46 @@ print(round(valid.loc[:, "score"].mean(), 2))  # 0.91</code></pre>
     let letterCount = directions[0].length;
     let deleting = true;
     let typingTimer;
+    const phaseControls = document.querySelector('.mri-controls');
+    const phaseButtons = [...phaseControls.querySelectorAll('button')];
+    const phaseImages = phaseButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+    const autoButton = document.querySelector('.mri-auto');
+    let phaseIndex = 0;
+    let autoPlaying = true;
+    let phaseTimer;
+
+    function showPhase(index) {
+      phaseIndex = index;
+      phaseButtons.forEach((button, current) => {
+        const selected = current === index;
+        button.setAttribute('aria-pressed', String(selected));
+        phaseImages[current].hidden = !selected;
+      });
+    }
+
+    function syncPhasePlayback() {
+      clearTimeout(phaseTimer);
+      autoButton.hidden = reducedMotion.matches;
+      autoButton.textContent = autoPlaying ? '暂停轮播' : '继续轮播';
+      if (!autoPlaying || reducedMotion.matches || !heroVisible || document.hidden) return;
+      phaseTimer = setTimeout(() => {
+        showPhase((phaseIndex + 1) % phaseImages.length);
+        syncPhasePlayback();
+      }, 6000);
+    }
+
+    phaseButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        autoPlaying = false;
+        showPhase(index);
+        syncPhasePlayback();
+      });
+    });
+    autoButton.addEventListener('click', () => {
+      autoPlaying = !autoPlaying;
+      syncPhasePlayback();
+    });
+    phaseControls.hidden = false;
 
     function typeDirection() {
       letterCount += deleting ? -1 : 1;
@@ -499,6 +620,7 @@ print(round(valid.loc[:, "score"].mean(), 2))  # 0.91</code></pre>
         typedText.textContent = directions[directionIndex].slice(0, letterCount);
         if (active) typingTimer = setTimeout(typeDirection, 1800);
       }
+      syncPhasePlayback();
     }
 
     if ('IntersectionObserver' in window) {
