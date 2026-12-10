@@ -124,9 +124,9 @@ AGENT = (
 )
 TEXT_TO_SQL = (
     "projects/agent/text-to-sql/",
-    "自然语言查数与图表生成",
-    "独立完成 · Text-to-SQL",
-    "用自然语言查询 MySQL，自动生成并执行 SQL，再返回文字汇总与 ECharts 图表。",
+    "用 Dify 做自然语言查数与图表生成",
+    "Dify Chatflow · 个人练习",
+    "我用 Dify 搭了一个简单的查数流程，把自然语言问题转成 SQL，查询 MySQL，再返回文字汇总与 ECharts 图表。",
 )
 INSURANCE = (
     "projects/agent/insurance/",
@@ -187,7 +187,7 @@ page(AGENT[0], AGENT[1], AGENT[3], lead(AGENT[1], AGENT[3])
          <p class="metadata">{TEXT_TO_SQL[2]}</p>
          <h2><a href="{local("../../", TEXT_TO_SQL[0])}">{TEXT_TO_SQL[1]}</a></h2>
          <p>{TEXT_TO_SQL[3]}</p>
-         <ul class="tags" aria-label="项目技术"><li>MySQL</li><li>SQL 工具调用</li><li>ECharts</li></ul>
+         <ul class="tags" aria-label="项目技术"><li>Dify</li><li>MySQL</li><li>SQL 工具调用</li><li>ECharts</li></ul>
          <div class="case-gallery">
            <figure><a href="../../assets/dify-query-result.png"><img src="../../assets/dify-query-result.png" width="1660" height="984" alt="查询年级平均成绩，返回文字总结和柱状图"></a><figcaption>查数与图表输出</figcaption></figure>
            <figure><a href="../../assets/dify-query-workflow.png"><img src="../../assets/dify-query-workflow.png" width="1636" height="739" alt="从生成 SQL 到执行查询和图表输出的完整工作流"></a><figcaption>工作流节点图</figcaption></figure>
@@ -206,7 +206,7 @@ detail(*TEXT_TO_SQL, [
         <img src="../../../assets/dify-query-result.png" width="1660" height="984"
           alt="Dify 预览中输入查询全年级平均成绩，工作流返回文字统计和各年级平均成绩柱状图。">
       </a>
-      <figcaption>输入「查询全年级平均成绩」后，工作流返回各年级的平均成绩、文字汇总和对比柱状图。点击可查看原图。</figcaption>
+      <figcaption>我在 Dify 的预览里输入「查询全年级平均成绩」，工作流返回各年级的平均成绩、文字汇总和对比柱状图。点击可查看原图。</figcaption>
     </figure>"""),
     ("工作流设计", """<figure class="article-image result-figure">
       <a href="../../../assets/dify-query-workflow.png">
@@ -215,12 +215,13 @@ detail(*TEXT_TO_SQL, [
       </a>
       <figcaption>Dify Chatflow 的完整节点图。点击可查看原图。</figcaption>
     </figure>
-    <p>我独立搭建了整套 Chatflow，并接入 MySQL，串联从提问到结果展示的各个环节。</p>
+    <p>我用 Dify 的 Chatflow 把提问、查询和展示串起来。我的做法是先把问题拆成三个小步骤，让每个节点的输入和输出都能单独查看。</p>
     <ol>
-      <li><strong>生成查询</strong>　让大模型将自然语言问题转为 SQL，通过代码节点解析待执行的语句。</li>
-      <li><strong>执行与汇总</strong>　在迭代节点调用 SQL 执行工具查询 MySQL，整理返回的数据，再交给模型生成文字摘要。</li>
-      <li><strong>图表展示</strong>　根据汇总结果生成 ECharts 参数，通过条件分支输出折线图、柱状图或饼图。</li>
+      <li><strong>生成查询</strong>　我让模型把自然语言问题转为 SQL，再用代码节点提取待执行的语句。</li>
+      <li><strong>执行与汇总</strong>　我在迭代节点调用 SQL 工具查询 MySQL，把返回的记录整理好，再交给模型生成文字摘要。</li>
+      <li><strong>图表展示</strong>　我根据汇总结果生成 ECharts 参数，用条件分支选择折线图、柱状图或饼图。截图里用柱状图展示各年级平均分的差异。</li>
     </ol>"""),
+    ("我怎么查看一次运行", "<p>我会先看生成的 SQL 是不是查对了分组和统计项，再看工具返回的数值。最后把文字和图表与查询结果对一遍。哪里有偏差，就回到对应节点检查输入和输出。</p>"),
 ])
 
 detail(*HEALTH, [

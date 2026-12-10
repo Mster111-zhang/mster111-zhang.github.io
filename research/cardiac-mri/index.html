@@ -27,7 +27,7 @@
 
     <section class="case-section" id="comparison" aria-labelledby="comparison-title" data-switcher>
       <h2 id="comparison-title">看同一病例的两个时相</h2>
-      <p>下图选自 ACDC 开发验证集中的一个较优病例。对照人工标注和预测，再看误差图，可以定位切片上漏分、多分或分错类别的位置。</p>
+      <p>我从 ACDC 开发验证集里挑了一个分割表现较好的病例。看图时我先对照原始切片和人工标注，再看模型的预测，最后用误差图找漏分、多分或分错类别的位置。切换舒张末期和收缩末期后，可以继续核对同一病例在心室大小变化时，预测边界跟得怎么样。</p>
       <div class="view-controls" role="group" aria-label="选择 MRI 时相" hidden>
         <button type="button" class="button" aria-controls="ed-scan" aria-pressed="true">舒张末期 ED</button>
         <button type="button" class="button" aria-controls="es-scan" aria-pressed="false">收缩末期 ES</button>
@@ -64,6 +64,7 @@
       </div>
       <p>基准包括 U-Net、U-Net++、TransUNet、Swin-Unet 和 nnU-Net。92.10% 来自固定随机种子下的 ACDC 开发验证集，覆盖 20 例患者、40 个三维时相。候选尚在筛选，独立测试与正式消融待完成。</p>
       <div class="detail-list">
+        <article><h3>我怎样让实验可以互相比</h3><p>我先固定患者级划分，再做两期影像的预处理和位置对齐。分割结束后，把各切片的预测放回相应位置，按时相重建成三维掩膜。这样既能按病例比较结果，也保留了后面计算容积时需要的体素尺寸。</p></article>
         <article><h3>为什么保留单级 CARAFE</h3><p>我在同一骨干上比较融合、归一化、上下文和上采样等改动。旧验证记录里，基础骨干的平均 Dice 为 91.79%，只在一个解码层使用 CARAFE 后为 92.10%。这个差异用于挑选复验对象，之后还需统一协议、多随机种子和正式消融。</p></article>
         <article><h3>怎样读横向对比</h3><p>普通基准用共同流程比较，nnU-Net 按其原生规划和训练流程单列。除看重叠程度 Dice，也看 HD95 等边界距离，并按病例检查偏差集中在哪个结构和时相。早期 4 组的空间处理方式有所变化，分别保留实验记录。</p></article>
       </div>
@@ -71,11 +72,15 @@
         <a href="../../assets/cardiac/candidate-network.webp" aria-label="打开候选分割网络原图"><img src="../../assets/cardiac/candidate-network.webp" width="1920" height="1080" loading="lazy" alt="GN U-Net 候选网络结构，解码器由 D3 到 D2 的上采样使用单级 CARAFE"></a>
         <figcaption>当前候选在一处解码上采样中加入 CARAFE，用局部内容决定如何重组特征。点击查看网络原图。</figcaption>
       </figure>
+      <details class="expand">
+        <summary>看我怎么安排候选实验</summary>
+        <p>我把当前流程的 25 组实验分成五个方向。骨干与融合 5 组、单项机制 6 组、CARAFE 扩展 7 组、宽通道组合 5 组、损失设置 2 组，另保留 4 组早期实验记录。我先用同一开发集筛出复验候选，正式对照会使用统一的划分与评价流程。</p>
+      </details>
     </section>
 
     <section class="case-section" aria-labelledby="quantification-title">
       <h2 id="quantification-title">如何把轮廓变成可核对的数值</h2>
-      <p>心肌薄壁的预测轮廓偏了一点，分割分数可能变化不大，换算到心肌质量或射血分数时却可能产生偏差。已参考 PULSE 的公开流程，用其官方权重跑通本机病例推理。自己的候选模型接入和完整的功能评价仍在推进。</p>
+      <p>我后面最想弄清楚的是，几个像素的分割偏差最终会让容积、射血分数或心肌质量差多少。我已经参考 PULSE 的公开流程，用其官方权重跑通本机病例推理。把自己的候选模型接进去并完成全量功能验证，是我正在推进的下一步。</p>
       <div class="method-grid">
         <article><h3>恢复物理尺度</h3><p>把预测切片恢复成三维掩膜，用体素尺寸换算左右心室两期容积。两期容积相减得到每搏量，再除以舒张末期容积得到射血分数。心肌质量和近似壁厚从心肌掩膜估算。</p></article>
         <article><h3>对照人工标注</h3><p>用同一套公式分别处理预测掩膜和人工掩膜，计划比较容积、射血分数和心肌质量的绝对误差与系统偏差。这样能追查是哪些结构误差影响了具体指标。</p></article>

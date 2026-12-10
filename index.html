@@ -3,147 +3,382 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1619">
-  <meta name="description" content="张艺豪的作品集。探索保险顾问 Agent、心脏 MRI 分割与功能量化，以及发布异常归因演示。">
-  <title>张艺豪 · Agent 开发与医学影像研究</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="assets/portfolio.ba07276947.css">
+  <meta name="theme-color" content="#0b0e13">
+  <meta name="description" content="张艺豪，东北林业大学计算机技术硕士在读，关注 Agent 应用开发与心脏 MRI 研究。">
+  <title>张艺豪 · 个人作品集</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="stylesheet" href="assets/home.a7eed3160a.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="shell header-layout">
-      <a class="wordmark" href="#home"><span aria-hidden="true">ZY</span>张艺豪</a>
-      <nav aria-label="主导航">
-        <a href="#projects">项目</a>
-        <a href="#about">关于我</a>
-        <a href="#campus">校园</a>
-        <a href="#contact">联系</a>
-      </nav>
+  <header class="sidebar">
+    <a class="brand" href="#home" aria-label="张艺豪，返回首页">ZY</a>
+    <nav aria-label="主导航">
+      <a href="#home" title="首页" aria-current="location"><span>首页</span></a>
+      <a href="#about" title="关于我"><span>关于我</span></a>
+      <a href="#projects" title="项目"><span>项目</span></a>
+      <a href="#experience" title="实习"><span>实习</span></a>
+      <a href="#campus" title="校园"><span>校园</span></a>
+      <a href="#contact" title="联系我"><span>联系我</span></a>
+    </nav>
+    <div class="sidebar-links">
+      <a href="#contact" aria-label="联系我" title="联系我">✉</a>
+      <a href="https://github.com/Mster111-zhang" aria-label="GitHub" title="GitHub">↗</a>
     </div>
   </header>
+
   <main id="main">
-    <section class="shell hero" id="home">
-      <div>
-        <p class="eyebrow">张艺豪 / ZHANG YIHAO</p>
-        <h1>Agent 开发<br><span>与医学影像研究</span></h1>
-        <p class="lede">我在东北林业大学读计算机技术硕士。一边做能引用原文、能接续对话的 Agent，一边研究如何把心脏 MRI 的分割结果转成可以核对的心功能指标。</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">查看项目</a>
-          <a class="button" href="https://github.com/Mster111-zhang">GitHub</a>
-        </div>
-      </div>
-      <a class="hero-study" href="research/cardiac-mri/#comparison">
-        <div class="exhibit-head"><strong>同一颗心脏的两个时相</strong><span>ACDC</span></div>
-        <div class="hero-scans">
-          <figure>
-            <img src="assets/cardiac/ed-model.webp" width="390" height="390" alt="舒张末期 MRI 上的模型分割叠加图">
-            <figcaption><span>ED</span> 舒张末期</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/cardiac/es-model.webp" width="390" height="390" alt="同一病例收缩末期 MRI 上的模型分割叠加图">
-            <figcaption><span>ES</span> 收缩末期</figcaption>
-          </figure>
-        </div>
-        <div class="exhibit-foot"><span>验证集病例 · 候选模型预测</span><strong>查看原图与标注</strong></div>
-      </a>
-    </section>
-
-    <section class="shell section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">项目案例</h2>
-        <a class="text-link" href="projects/agent/">更多 Agent 项目</a>
-      </div>
-      <article class="feature insurance-feature" id="anxinbao">
-        <div class="feature-copy">
-          <p class="eyebrow">Agent 应用 · 个人实现</p>
-          <h3>安心保<br><span>保险顾问 Agent</span></h3>
-          <p>在保险商城里，用户既可以按险种看产品，也可以从顾问入口发起咨询。我参考课程架构，独立实现顾问后端，把带原文引用的条款问答、产品查询和确认保存接在同一段对话里。</p>
-          <a class="text-link" href="projects/agent/insurance/">查看安心保案例</a>
-        </div>
-        <a class="feature-image" href="projects/agent/insurance/#interface">
-          <img src="assets/insurance-store-preview.webp" width="948" height="603" loading="lazy" alt="安心保实机界面，展示保险产品分类和右上方的顾问入口">
-          <span>项目实机截图 · 保险商城与顾问入口</span>
-        </a>
-      </article>
-
-      <div class="project-grid">
-        <article class="feature project-card" id="cardiac-mri">
-          <p class="eyebrow">硕士研究课题 · 进行中</p>
-          <h3>从心脏 MRI 到心功能量化</h3>
-          <p>分割轮廓差几像素，算出的射血分数会差多少？我用双时相影像重建心室与心肌掩膜，先比较分割模型、回看边界误差，再研究这些偏差如何传到容积与射血分数。</p>
-          <a class="text-link" href="research/cardiac-mri/">查看研究案例</a>
-        </article>
-        <article class="feature project-card" id="agent-demo">
-          <p class="eyebrow">Agent 应用 · 可交互演示</p>
-          <h3>发布异常归因 Agent</h3>
-          <p>刚发布完就出现告警，该先回滚还是查下游？在演示里，可以选一个模拟事故，观察 Agent 怎样对照发布记录、错误日志和服务指标，并顺着引用回到原始证据。</p>
-          <div class="card-links">
-            <a class="text-link" href="projects/release-triage/">打开演示</a>
-            <a class="text-link secondary" href="https://github.com/Mster111-zhang/release-triage-agent">查看源码</a>
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="status">2028 届毕业生</p>
+          <h1 id="name">张艺豪</h1>
+          <p class="roman-name" lang="en">ZHANG YIHAO</p>
+          <p class="hero-line">
+            <span class="sr-only">Agent 应用开发与心脏 MRI 研究</span>
+            <span class="type-text" aria-hidden="true">Agent 应用开发</span><span class="type-caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-summary">东北林业大学计算机技术硕士在读，预计 2028 年毕业。关注 Agent 工作流、工具调用与证据追溯，开展心脏 MRI 分割与心肌功能评估研究。</p>
+          <div class="hero-actions">
+            <a class="outline primary" href="#projects">查看 Agent 项目 <span aria-hidden="true">↓</span></a>
+            <a class="outline" href="#contact">联系我</a>
           </div>
-        </article>
+        </div>
+
+        <a class="hero-preview" href="projects/release-triage/">
+          <div class="agent-preview">
+            <p class="preview-label">发布异常归因 · 演示案例</p>
+            <h2>刚好发过版，<br>就是发版引起的吗？</h2>
+            <div class="preview-evidence"><span>发布配置</span><strong>支付超时仍为 1200 ms</strong></div>
+            <div class="preview-evidence"><span>服务指标</span><strong>支付 P95 从 390 → 1720 ms</strong></div>
+            <p class="preview-conclusion">证据指向下游支付服务变慢</p>
+          </div>
+          <span><strong>打开免费交互演示</strong><span aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </section>
 
-    <section class="shell section about-layout" id="about" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">关于我</h2>
-        <p>我喜欢追问一个系统为什么给出这样的结果。做 Agent 时，我会沿对话状态和工具返回查找依据。做影像实验时，我会从统计指标回到病例，核对模型分错了哪块结构。</p>
-        <p>我在黑龙江工程学院读智能科学与技术本科，现在的工作分成两条线。工程上关注工具调用、检索和后端接口如何配合。科研上关注分割模型的边界误差，以及这些误差对后续测量的实际影响。</p>
-        <div class="card-links">
-          <a class="text-link" href="blog/">技术笔记</a>
-          <a class="text-link secondary" href="projects/">其他工程项目</a>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="shell">
+        <h2 id="about-title" class="section-title">关于我</h2>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>教育背景</h3>
+            <div class="timeline">
+              <div class="education-item">
+                <strong>东北林业大学</strong>
+                <p>计算机技术 · 硕士在读</p>
+                <p>预计 2028 年毕业</p>
+              </div>
+              <div class="education-item">
+                <strong>黑龙江工程学院</strong>
+                <p>智能科学与技术 · 本科</p>
+                <p>2021.09–2025.06</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>技术方向</h3>
+            <ul class="point-list">
+              <li><strong>Agent 应用</strong>　状态管理、条件路由、工具参数校验与证据引用追溯。</li>
+              <li><strong>医学影像</strong>　对比分割模型和边界误差，探索从分割结果估算心室功能。</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>技术栈</h3>
+            <dl class="skill-groups">
+              <div><dt>Agent 开发</dt><dd>Python、LangGraph、FastAPI、SQLite</dd></div>
+              <div><dt>大模型基础</dt><dd>提示词设计、RAG 流程与评估；学习过 Dify、LangChain</dd></div>
+              <div><dt>科研实验</dt><dd>Python、PyTorch、医学影像分割</dd></div>
+              <div><dt>后端开发</dt><dd>Java、Spring Boot、MySQL、Redis</dd></div>
+              <div><dt>开发环境</dt><dd>Linux、Docker Compose</dd></div>
+            </dl>
+          </article>
+          <article class="panel">
+            <h3>证书与校园经历</h3>
+            <p class="panel-copy">软件设计师（软考中级）、CET-4。获校内奖学金，曾任院资助发展中心部长、本科校健美社团社长。</p>
+          </article>
         </div>
       </div>
-      <div>
-        <dl class="profile-facts">
-          <div><dt>所在学校</dt><dd>东北林业大学 · 计算机技术硕士</dd></div>
-          <div><dt>毕业时间</dt><dd>预计 2028 年</dd></div>
-          <div><dt>求职方向</dt><dd>AI Agent 开发实习</dd></div>
-        </dl>
-        <details class="expand" id="experience">
-          <summary>实习经历</summary>
-          <ul class="experience-list">
-            <li><strong>北京智慧星光信息技术股份有限公司</strong><span>2024.02–2024.04 · 参与 Python 脚本开发、网页解析及请求调试。</span></li>
-            <li><strong>北京华育兴业科技有限公司哈尔滨分公司</strong><span>2023.09–2024.01 · 参与智慧停车系统开发与业务数据写入。</span></li>
-          </ul>
-        </details>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="shell">
+        <h2 id="projects-title" class="section-title">代表项目</h2>
+        <div class="project-index-links"><a href="projects/agent/">更多 Agent 项目</a><a href="projects/">其他工程项目</a><a href="blog/">技术笔记</a></div>
+        <div class="project-stack">
+          <article id="anxinbao" class="panel project">
+            <header class="project-header"><p>Agent 应用开发</p><p>参考课程架构 · 独立实现顾问后端</p></header>
+            <div class="insurance-layout">
+              <div>
+                <h3>安心保 · 保险顾问 Agent</h3>
+                <p class="project-lead">我做的是保险商城里「让顾问帮我选」的后端。从用户问一款保险的条款开始，到按预算查产品、比较保障组合、确认后保存方案，这几步都能放在同一段对话里。</p>
+                <div class="project-tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>Milvus</span><span>PostgreSQL</span></div>
+                <div class="hero-actions"><a class="outline primary" href="projects/agent/insurance/">看我怎么实现</a></div>
+              </div>
+              <figure class="project-figure">
+                <a href="assets/insurance-store.webp" data-preview aria-label="放大安心保商城实机截图"><img src="assets/insurance-store-preview.webp" width="948" height="603" loading="lazy" alt="安心保保险商城的险种筛选、产品列表与顾问入口"></a>
+                <figcaption>安心保商城实机截图。产品卡片展示参考价格，点击可看完整界面。</figcaption>
+              </figure>
+            </div>
+            <ol class="flow" aria-label="安心保顾问流程"><li>查产品条款</li><li>按需求筛产品</li><li>生成保障组合</li><li>确认后保存</li></ol>
+            <details class="project-details">
+              <summary>展开我做的后端</summary>
+              <ul class="point-list">
+                <li>我用 LangGraph 串接意图识别、条款检索和商城工具，让问条款与筛产品分别取到合适的数据。</li>
+                <li>我把保险条款拆成用于检索的小片段和用于回复的完整段落，按产品范围在 Milvus 里检索，再取回原文给出引用。</li>
+                <li>保存方案前先暂停流程。FastAPI 流式推送确认事件，并用 PostgreSQL 保存会话状态等用户选择。</li>
+              </ul>
+            </details>
+          </article>
+
+          <article id="agent-demo" class="panel project">
+            <header class="project-header"><p>Agent 应用开发</p><p>个人项目</p></header>
+            <h3>基于多源证据的发布异常归因 Agent</h3>
+            <p class="project-lead">发布后出现报错，怎样判断是版本回归还是下游服务变慢？项目将发布记录、错误日志和服务指标串成可回溯的排查过程，支持导入结构化证据，并在报告中引用查到的记录。</p>
+            <div class="project-tags"><span>Python</span><span>LangGraph</span><span>FastAPI</span><span>SQLite</span><span>Function Calling</span></div>
+            <ol class="flow" aria-label="排查工作流"><li>输入告警与证据</li><li>选择查询工具</li><li>校验时序与信号</li><li>生成带引用的报告</li></ol>
+            <div class="hero-actions">
+              <a class="outline primary" href="projects/release-triage/">免费体验 <span aria-hidden="true">↗</span></a>
+              <a class="outline" href="projects/release-triage/#case-notes-title">看我怎么排查</a>
+              <a class="outline" href="https://github.com/Mster111-zhang/release-triage-agent">查看源码 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="muted">网页体验使用浏览器规则；完整源码包含 Python / LangGraph 工作流和可配置的百炼接口。</p>
+            <div class="project-outcome"><strong>本地验证</strong><span>6 个合成案例通过诊断与引用校验。5 项接口测试覆盖证据导入、输入校验、查询时段、冲突处理和异常回退。</span></div>
+            <details class="project-details">
+              <summary>展开实现与评测</summary>
+              <ul class="point-list">
+                <li>用 LangGraph 编排决策和查询节点；按来源和 UTC 时段执行参数化 SQLite 查询。</li>
+                <li>校验导入证据与 Function Calling 参数，证据不足或存在冲突时返回待补充结论；在线调用失败时标记回退。</li>
+                <li>对照“发现发布就归因发布”的基线，检查分类、引用与提前停止。评测成绩仅描述固定合成案例的表现。</li>
+              </ul>
+            </details>
+          </article>
+
+          <article id="cardiac-mri" class="panel project">
+            <header class="project-header"><p>硕士研究课题</p><p>进行中</p></header>
+            <h3>基于心脏 MRI 的心肌功能评估方法研究与实现</h3>
+            <p class="project-lead">从心脏 MRI 中分割左心室、右心室和心肌。我重点比较模型在心肌薄壁和心室边界上的表现，再用分割结果估算心室容积与射血分数。</p>
+            <div class="project-tags"><span>Python</span><span>PyTorch</span><span>U-Net</span><span>ACDC</span><span>Dice / HD95</span></div>
+            <figure class="project-figure">
+              <a href="assets/cardiac-mri-comparison.png" data-preview aria-label="放大心脏 MRI 分割对比图">
+                <img src="assets/cardiac-mri-comparison.png" width="1405" height="645" loading="lazy" alt="同一心脏 MRI 切片的原始影像、人工标注与模型预测对比">
+              </a>
+              <figcaption>同一验证切片的原图、人工标注和预测结果。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+            </figure>
+            <div class="hero-actions"><a class="outline primary" href="research/cardiac-mri/">看我的研究过程与结果</a><a class="outline" href="research/cardiac-mri/#comparison">对照舒张和收缩影像</a></div>
+            <div class="project-outcome"><strong>当前进展</strong><span>完成五类模型的首轮基准训练与验证，已实现预测可视化、实验报告导出及心功能计算原型。</span></div>
+            <details class="project-details">
+              <summary>展开实验方法与评估</summary>
+              <ul class="point-list">
+                <li>统一影像预处理、空间几何对齐和患者级数据划分，用同一实验流程对比模型。</li>
+                <li>围绕改良 U-Net 探索内容感知上采样与多尺度语义融合，开展结构筛选和模块对照。</li>
+                <li>用 Dice、HD95 和逐病例误差评估分割，已开发心室容积与射血分数计算原型。</li>
+                <li>后续计划参考 PULSE 提取 23 维指标，开展患者级五分类，并生成带异常标记的结构化报告。</li>
+                <li>规划 M&amp;Ms-2、Sunnybrook 外部验证及 CAMUS 少样本适配。</li>
+              </ul>
+            </details>
+          </article>
+
+          <article id="dify-workflow" class="panel project">
+            <header class="project-header"><p>Dify 工作流</p><p>个人练习</p></header>
+            <h3>用 Dify 做自然语言查数与图表生成</h3>
+            <p class="project-lead">我想先跑通一个简单场景。比如问「查询全年级平均成绩」，让工作流把问题转成 SQL、查 MySQL，再把查到的数据整理成一段总结和一张图。</p>
+            <div class="project-tags"><span>Dify Chatflow</span><span>MySQL</span><span>SQL 工具</span><span>ECharts</span></div>
+            <ol class="flow" aria-label="Dify 查数流程"><li>输入统计问题</li><li>生成并执行 SQL</li><li>整理查询结果</li><li>选择图表并输出</li></ol>
+            <figure class="project-figure">
+              <a href="assets/dify-query-result.png" data-preview aria-label="放大 Dify 查数结果截图"><img src="assets/dify-query-result.png" width="1660" height="984" loading="lazy" alt="Dify 预览中的成绩统计文字和各年级平均成绩柱状图"></a>
+              <figcaption>我在 Dify 预览里用年级平均成绩问题检查查询、汇总和柱状图输出。</figcaption>
+            </figure>
+            <div class="hero-actions"><a class="outline primary" href="projects/agent/text-to-sql/">看工作流与运行截图</a></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="shell section" id="campus" aria-labelledby="campus-title">
-      <div class="section-heading">
-        <h2 id="campus-title">校园与生活</h2>
-      </div>
-      <p class="campus-lede">平时我在电脑前待得挺久。忙完一段，去练会儿、跟同学吃个饭，或者在校园里走走，对我来说就是挺舒服的一天。</p>
-      <div class="campus-grid">
-        <article class="feature campus-card">
-          <h3>去练一会儿</h3>
-          <p>坐久了，我就想去健身房活动一下。刚进去脑子里可能还在想实验跑得怎么样，练到后面，注意力就回到眼前这一组了。哪怕当天状态一般，练完出来也会松快不少。</p>
-          <p>我喜欢那种慢慢有进步的感觉。之前觉得吃力的动作，过一段时间能做得稳一点，就挺有成就感。</p>
-        </article>
-        <article class="feature campus-card">
-          <h3>和同学有话直说</h3>
-          <p>我喜欢和同学待在一起的那种轻松劲儿。碰到问题就直接问，能搭把手的时候就搭一把。忙完手头的事，还可以一起吃个饭，聊聊最近在折腾什么。</p>
-          <p>在院资助发展中心和校健美社团带活动的时候，我也习惯先听听大家的想法。事情说开了，分工和时间定下来，配合起来就顺很多。</p>
-        </article>
-        <article class="feature campus-card">
-          <h3>也给自己留点空</h3>
-          <p>有时忙到晚上，我会把手头卡住的问题记下来，合上电脑，出门走一圈。路上吹吹风，脑子没那么紧绷了，第二天回来也更有耐心从头看一遍。</p>
-          <p>我挺享受这种有张有弛的校园生活。做项目时认真做，有空就认真休息。一天里有点进展，也有点自己喜欢的事，我就觉得过得不错。</p>
-        </article>
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="shell">
+        <h2 id="experience-title" class="section-title">实习经历</h2>
+        <div class="timeline experience-list">
+          <article class="panel">
+            <header class="project-header"><h3>北京智慧星光信息技术股份有限公司</h3><p>2024.02–2024.04</p></header>
+            <p class="muted">Python 数据采集实习生</p>
+            <p class="panel-copy">基于内部类 Scrapy 框架开发、调试和部署采集脚本，个人任务累计覆盖 270+ 个站点，日均新增数据 10 万+ 条。</p>
+            <ul class="point-list"><li>使用 Requests、XPath 和正则表达式完成请求构造、网页解析及清洗。</li><li>使用 Charles 排查请求头与动态参数，完成 70+ 个加密站点的请求参数分析与采集适配。</li></ul>
+            <div class="project-tags"><span>Python</span><span>Requests</span><span>XPath</span><span>Charles</span></div>
+          </article>
+
+          <article class="panel">
+            <header class="project-header"><h3>北京华育兴业科技有限公司哈尔滨分公司</h3><p>2023.09–2024.01</p></header>
+            <p class="muted">在校实习生 · 智慧停车系统</p>
+            <p class="panel-copy">参与智慧停车系统开发，按 MVC 分离页面、业务逻辑和数据访问。涉及多步写入的业务使用 MySQL 事务维护一致性。</p>
+            <div class="project-tags"><span>Spring Boot</span><span>MySQL</span><span>JSP</span><span>百度地图 SDK</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="shell section contact" id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">联系我</h2>
-        <p>欢迎交流 Agent 开发、医学影像和实习机会。</p>
+    <section class="section" id="campus" aria-labelledby="campus-title">
+      <div class="shell">
+        <h2 id="campus-title" class="section-title">校园与生活</h2>
+        <p class="campus-lede">平时我在电脑前待得挺久。忙完一段，去练会儿、跟同学吃个饭，或者在校园里走走，对我来说就是挺舒服的一天。</p>
+        <div class="campus-grid">
+          <article class="panel campus-card">
+            <h3>去练一会儿</h3>
+            <p>坐久了，我就想去健身房活动一下。刚进去脑子里可能还在想实验跑得怎么样，练到后面，注意力就回到眼前这一组了。哪怕当天状态一般，练完出来也会松快不少。</p>
+            <p>我喜欢那种慢慢有进步的感觉。之前觉得吃力的动作，过一段时间能做得稳一点，就挺有成就感。</p>
+          </article>
+          <article class="panel campus-card">
+            <h3>和同学有话直说</h3>
+            <p>我喜欢和同学待在一起的那种轻松劲儿。碰到问题就直接问，能搭把手的时候就搭一把。忙完手头的事，还可以一起吃个饭，聊聊最近在折腾什么。</p>
+            <p>在院资助发展中心和校健美社团带活动的时候，我也习惯先听听大家的想法。事情说开了，分工和时间定下来，配合起来就顺很多。</p>
+          </article>
+          <article class="panel campus-card">
+            <h3>也给自己留点空</h3>
+            <p>有时忙到晚上，我会把手头卡住的问题记下来，合上电脑，出门走一圈。路上吹吹风，脑子没那么紧绷了，第二天回来也更有耐心从头看一遍。</p>
+            <p>我挺享受这种有张有弛的校园生活。做项目时认真做，有空就认真休息。一天里有点进展，也有点自己喜欢的事，我就觉得过得不错。</p>
+          </article>
+        </div>
       </div>
-      <a class="button primary" href="mailto:zyh_20021010@163.com">发邮件</a>
     </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="shell">
+        <h2 id="contact-title" class="section-title">联系我</h2>
+        <div class="panel contact-panel">
+          <p>欢迎交流 Agent 开发、医学影像研究和实习机会。</p>
+          <a class="outline" href="mailto:zyh_20021010@163.com">邮件联系 <span aria-hidden="true">↗</span></a>
+          <a class="outline" href="https://github.com/Mster111-zhang">GitHub · Mster111-zhang <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="shell"><span>© 张艺豪</span><a href="#home">返回顶部 ↑</a></div></footer>
   </main>
-  <footer class="shell site-footer"><span>© 张艺豪</span><a href="research/cardiac-mri/#sources">首页 MRI 影像来源与许可</a><a href="#home">返回顶部</a></footer>
+
+  <dialog class="image-preview" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <p id="preview-title">图片预览</p>
+      <form method="dialog"><button class="outline" autofocus>关闭</button></form>
+    </div>
+    <img alt="">
+  </dialog>
+
+  <script>
+    const links = [...document.querySelectorAll('.sidebar nav a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    let activeIndex = 0;
+    let frame = 0;
+
+    function highlightActiveSection() {
+      frame = 0;
+      const marker = window.innerHeight * 0.32;
+      let index = 0;
+      for (let i = 1; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= marker) index = i;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        index = sections.length - 1;
+      }
+      if (index !== activeIndex) {
+        links[activeIndex].removeAttribute('aria-current');
+        links[index].setAttribute('aria-current', 'location');
+        activeIndex = index;
+      }
+    }
+
+    function queueHighlight() {
+      if (!frame) frame = requestAnimationFrame(highlightActiveSection);
+    }
+
+    addEventListener('scroll', queueHighlight, { passive: true });
+    addEventListener('resize', queueHighlight);
+    addEventListener('load', queueHighlight);
+    highlightActiveSection();
+
+    const preview = document.querySelector('.image-preview');
+    const previewImage = preview.querySelector('img');
+    const previewTitle = document.querySelector('#preview-title');
+    for (const link of document.querySelectorAll('a[data-preview]')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const thumbnail = link.querySelector('img');
+        previewImage.src = link.href;
+        previewImage.alt = thumbnail.alt;
+        previewTitle.textContent = link.getAttribute('aria-label').replace(/^放大/, '');
+        preview.showModal();
+      });
+    }
+    preview.addEventListener('click', event => {
+      if (event.target === preview) preview.close();
+    });
+
+    const hero = document.querySelector('.hero');
+    const typedText = document.querySelector('.type-text');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const directions = ['Agent 应用开发', '心脏 MRI 研究'];
+    let heroVisible = true;
+    let directionIndex = 0;
+    let letterCount = directions[0].length;
+    let deleting = true;
+    let typingTimer;
+
+    function typeDirection() {
+      letterCount += deleting ? -1 : 1;
+      typedText.textContent = directions[directionIndex].slice(0, letterCount);
+      let delay = deleting ? 50 : 110;
+      if (!deleting && letterCount === directions[directionIndex].length) {
+        deleting = true;
+        delay = 2200;
+      } else if (deleting && letterCount === 0) {
+        deleting = false;
+        directionIndex = (directionIndex + 1) % directions.length;
+        delay = 300;
+      }
+      typingTimer = setTimeout(typeDirection, delay);
+    }
+
+    function syncMotion() {
+      clearTimeout(typingTimer);
+      const active = heroVisible && !document.hidden && !reducedMotion.matches;
+      hero.classList.toggle('is-animating', active);
+      if (reducedMotion.matches) {
+        typedText.textContent = directions.join(' / ');
+        document.querySelectorAll('.reveal-pending').forEach(element => element.classList.remove('reveal-pending'));
+      } else {
+        typedText.textContent = directions[directionIndex].slice(0, letterCount);
+        if (active) typingTimer = setTimeout(typeDirection, 1800);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(entries => {
+        heroVisible = entries[0].isIntersecting;
+        syncMotion();
+      });
+      heroObserver.observe(hero);
+
+      const revealObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      }, { rootMargin: '0px 0px -24px 0px' });
+      if (!reducedMotion.matches) {
+        for (const element of document.querySelectorAll('.section-title, .section .panel')) {
+          if (element.getBoundingClientRect().top > innerHeight) {
+            element.classList.add('reveal-item', 'reveal-pending');
+            revealObserver.observe(element);
+          }
+        }
+      }
+    }
+    document.addEventListener('visibilitychange', syncMotion);
+    reducedMotion.addEventListener('change', syncMotion);
+    syncMotion();
+  </script>
 </body>
 </html>

@@ -68,10 +68,15 @@
     <section class="case-section" id="implementation" aria-labelledby="implementation-title">
       <h2 id="implementation-title">后端实现</h2>
       <div class="detail-list">
-        <article><h3>切块保留条款层级</h3><p>PDF 转成 Markdown 后，先依据章节标题确定较长的父块，再切出用于召回的子块。Milvus 同时做语义和关键词检索，通过产品标识限定范围，用父块标识回查 PostgreSQL 中的段落，并把来源随回答返回。</p></article>
-        <article><h3>根据对话意图进入相应工具</h3><p>用 LangGraph 把意图识别、条款检索和商城工具编排到工作流中。条款咨询用检索结果支撑回答，产品筛选和方案保存通过工具查询或调用商城业务接口。用户换个问法时，会话状态仍能提供前文涉及的产品或已明确的需求。</p></article>
-        <article><h3>用会话状态跨越两次请求</h3><p>FastAPI 通过 SSE 推送回复、引用和确认事件，PostgreSQL 保存会话状态。LangGraph 在保存前用 interrupt 暂停，前端下一次请求带回同一会话 ID 与用户选择，再用 Command 恢复执行。</p></article>
+        <article><h3>我先把条款的层级保留下来</h3><p>条款里经常一段写保险责任、下一段接限制条件。我把 PDF 转成 Markdown 后，沿章节标题取父块，再切出适合召回的小片段。小片段用于定位问题，父块用于补足上下文。查询时先按产品标识过滤，在 Milvus 里混合检索并重排，然后从 PostgreSQL 取回对应段落，把来源一起返回。</p></article>
+        <article><h3>我把条款、查产品和写方案分开处理</h3><p>我用 LangGraph 把意图识别、条款检索和商城工具编排到工作流中。问条款时，回答从检索结果里找依据。查产品时，按照条件调用业务工具，拿到产品数据后再做候选组合。用户说「这款」或「把预算改低一点」时，图里的会话状态仍能带上前文涉及的产品或已明确的需求。</p></article>
+        <article><h3>保存前，我把流程停下来等用户</h3><p>FastAPI 通过 SSE 推送回复、引用和确认事件，PostgreSQL 保存会话状态。LangGraph 在保存前用 interrupt 暂停。前端发起下一次请求时带回同一会话 ID 和用户选择，再用 Command 恢复执行。我把写入放在确认之后，让用户能先看到具体要保存的方案。</p></article>
       </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="insurance-demo-title">
+      <h2 id="insurance-demo-title">我会用一段对话来介绍它</h2>
+      <p>我会先指定一款医疗险，问免赔额，再点开引用看完整条款。接着把需求改成预算内的保障组合，看看它查了哪些候选、推荐里用了哪些产品。最后分别选择确认和拒绝，沿同一个会话看两条分支如何结束。这一段能把检索、工具调用和业务写入各自负责什么讲清楚。</p>
     </section>
   </main>
   <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../../#projects">返回项目</a><a href="../../../#contact">联系我</a></footer>
