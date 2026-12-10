@@ -72,6 +72,14 @@ textarea { resize: vertical; line-height: 1.55; }
 .row-id { color: var(--accent); font-weight: 700; }
 .meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .evidence-row p { margin: 5px 0 0; font-size: 14px; line-height: 1.6; }
+.case-notes { margin-bottom: 42px; padding: clamp(20px, 4vw, 36px); }
+.case-notes h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.case-notes h3 { margin: 22px 0 8px; }
+.case-notes p, .case-notes dd { max-width: 840px; color: var(--muted); line-height: 1.75; }
+.case-notes dt { font-weight: 700; }
+.case-notes dd { margin: 4px 0 0; }
+.case-notes dl { display: grid; gap: 12px; }
+.case-notes dl div { border-left: 2px solid var(--accent); padding-left: 11px; }
 @media (max-width: 750px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .shell { width: calc(100% - 32px); }

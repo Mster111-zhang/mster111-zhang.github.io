@@ -3,45 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102724">
-  <meta name="description" content="从心脏 MRI 自动分割心室与心肌，探索薄壁和边界的精细表征，并开发功能量化原型。">
-  <title>基于心脏 MRI 的心肌功能评估 · 张艺豪</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
-  <link rel="stylesheet" href="../../style.css">
+  <meta name="theme-color" content="#0d1619">
+  <meta name="description" content="张艺豪的硕士课题。查看真实心脏 MRI 验证病例、候选网络、分割实验与心功能量化计划。">
+  <title>从心脏 MRI 到心功能量化 · 张艺豪</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="stylesheet" href="../../portfolio.css">
+  <script src="../../case-switcher.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="topbar">
-    <div class="shell header-inner">
-      <a href="../../index.html" class="brand" aria-label="张艺豪，返回首页">
-        <img src="../../favicon.png" width="32" height="32" alt="">
-        <span>张艺豪</span>
-      </a>
-      <nav aria-label="主导航"><a href="../../index.html">首页</a><a href="../../projects/agent/index.html">Agent 项目</a><a href="../../research/index.html" aria-current="page">科研项目</a><a href="../../projects/index.html">工程项目</a><a href="../../blog/index.html">技术博客</a><a href="../../resume/index.html">个人简历</a><a href="../../about/index.html">关于我</a></nav>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="../../"><span aria-hidden="true">ZY</span>张艺豪</a>
+      <nav aria-label="主导航"><a href="../../#projects">项目</a><a href="#comparison">病例对比</a><a href="#experiments">实验</a></nav>
     </div>
   </header>
-  <main id="main">
-    <article class="shell article-shell">
-      <div class="article-heading">
-        <a class="back" href="../../research/index.html">← 返回科研项目</a>
-        <p class="metadata">硕士研究课题 · 2025.12 至今</p>
-        <h1>基于心脏 MRI 的心肌功能评估</h1>
-        <p class="dek">从心脏 MRI 自动分割心室与心肌，探索薄壁和边界的精细表征，并开发功能量化原型。</p>
+  <main class="shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">硕士研究课题 · 2026 年 11 月阶段汇报</p>
+      <h1>从心脏 MRI 到心功能量化</h1>
+      <p class="lede">同一颗心脏在舒张和收缩时有不同的形态。我的研究先分出左心室、右心室和心肌，再检验这些轮廓能否支持可靠的容积、射血分数和心肌质量测量。</p>
+    </header>
+
+    <section class="case-section" id="comparison" aria-labelledby="comparison-title" data-switcher>
+      <h2 id="comparison-title">看同一病例的两个时相</h2>
+      <p>下图选自 ACDC 开发验证集中的一个较优病例。对照人工标注和预测，再看误差图，可以定位切片上漏分、多分或分错类别的位置。</p>
+      <div class="view-controls" role="group" aria-label="选择 MRI 时相" hidden>
+        <button type="button" class="button" aria-controls="ed-scan" aria-pressed="true">舒张末期 ED</button>
+        <button type="button" class="button" aria-controls="es-scan" aria-pressed="false">收缩末期 ES</button>
       </div>
-      <div class="prose"><h2>分割结果示例</h2><figure class="article-image result-figure">
-      <a href="../../assets/cardiac-mri-comparison.png" aria-label="打开高分辨率心脏 MRI 分割对比图">
-        <img src="../../assets/cardiac-mri-comparison.png" width="1405" height="645"
-          alt="同一心脏 MRI 切片的原始影像、人工标注和模型预测。红色是左心室，黄色是心肌，蓝色是右心室。">
-      </a>
-      <figcaption>同一验证切片，左为原始影像，中为人工标注，右为模型预测。点击可查看原图。图像经裁切并叠加标注和预测轮廓。数据来源 <a href="https://doi.org/10.1109/TMI.2018.2837502">Bernard 等，ACDC</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
-    </figure><h2>研究背景</h2><p>心脏 MRI 可以用来观察心室和心肌的结构。要从图像进一步估算心室容积与射血分数，需要先准确地识别这些结构。心肌薄壁或心室边界分得不够细，都可能影响后续量化。</p><h2>我做了什么</h2><ol><li>用 Python 和 PyTorch 搭建分割实验框架，统一数据预处理、空间几何对齐、训练、推理和评价流程。</li><li>按患者划分数据，实现左心室、右心室与心肌的自动分割，在 ACDC 数据集上完成五类模型的首轮基准训练与验证。</li><li>围绕改良 U-Net 探索内容感知上采样和多尺度语义融合，进行结构筛选和模块对照分析。</li></ol><h2>评估与当前进展</h2><p>用 Dice 查看预测与标注的重叠程度，用 HD95 查看边界距离，并结合逐病例误差分析定位典型失误。流程支持预测可视化和实验报告导出，已开发心室容积和射血分数计算原型。</p><p><a href="../../blog/patient-split/index.html">相关笔记：医学影像为什么要按患者划分数据</a></p></div>
-    </article>
+      <section class="scan-panel" id="ed-scan" aria-labelledby="ed-title">
+        <h3 id="ed-title">舒张末期</h3>
+        <div class="scan-grid">
+          <figure><img src="../../assets/cardiac/ed-source.webp" width="390" height="390" alt="舒张末期原始灰度影像"><figcaption>原始 MRI</figcaption></figure>
+          <figure><img src="../../assets/cardiac/ed-label.webp" width="390" height="390" alt="舒张末期心室和心肌的人工标注叠加图"><figcaption>人工标注</figcaption></figure>
+          <figure><img src="../../assets/cardiac/ed-model.webp" width="390" height="390" alt="舒张末期候选模型的三类结构分割叠加图"><figcaption>模型预测</figcaption></figure>
+          <figure><img src="../../assets/cardiac/ed-error.webp" width="390" height="390" alt="舒张末期误差主要出现在心室和心肌边缘"><figcaption>预测误差</figcaption></figure>
+        </div>
+      </section>
+      <section class="scan-panel" id="es-scan" aria-labelledby="es-title">
+        <h3 id="es-title">收缩末期</h3>
+        <div class="scan-grid">
+          <figure><img src="../../assets/cardiac/es-source.webp" width="390" height="390" alt="收缩末期原始灰度影像"><figcaption>原始 MRI</figcaption></figure>
+          <figure><img src="../../assets/cardiac/es-label.webp" width="390" height="390" alt="收缩末期心室和心肌的人工标注叠加图"><figcaption>人工标注</figcaption></figure>
+          <figure><img src="../../assets/cardiac/es-model.webp" width="390" height="390" alt="收缩末期候选模型的三类结构分割叠加图"><figcaption>模型预测</figcaption></figure>
+          <figure><img src="../../assets/cardiac/es-error.webp" width="390" height="390" alt="收缩末期误差图标出了边界附近的漏分和类别错误"><figcaption>预测误差</figcaption></figure>
+        </div>
+      </section>
+      <ul class="legend" aria-label="结构标注图例"><li><i style="--swatch:#ef5b77"></i>左心室</li><li><i style="--swatch:#fab331"></i>心肌</li><li><i style="--swatch:#3ba4cb"></i>右心室</li></ul>
+      <ul class="legend" aria-label="预测误差图例"><li><i style="--swatch:#367df4"></i>漏分</li><li><i style="--swatch:#de429a"></i>多分</li><li><i style="--swatch:#f79b00"></i>类别错误</li></ul>
+    </section>
+
+    <section class="case-section" id="experiments" aria-labelledby="experiments-title">
+      <h2 id="experiments-title">从基准实验到候选网络</h2>
+      <p>我把同一患者的两期影像留在同一数据集合，搭建预处理、训练和三维评估流程，并用病例回看定位薄层心肌与心室边界的分割误差。</p>
+      <div class="data-strip">
+        <div><strong>5 种</strong><span>基准模型已训练</span></div>
+        <div><strong>29 组</strong><span>候选开发实验，含 4 组早期流程</span></div>
+        <div><strong>92.10%</strong><span>候选模型开发验证平均 Dice</span></div>
+      </div>
+      <p>基准包括 U-Net、U-Net++、TransUNet、Swin-Unet 和 nnU-Net。92.10% 来自固定随机种子下的 ACDC 开发验证集，覆盖 20 例患者、40 个三维时相。候选尚在筛选，独立测试与正式消融待完成。</p>
+      <div class="detail-list">
+        <article><h3>为什么保留单级 CARAFE</h3><p>我在同一骨干上比较融合、归一化、上下文和上采样等改动。旧验证记录里，基础骨干的平均 Dice 为 91.79%，只在一个解码层使用 CARAFE 后为 92.10%。这个差异用于挑选复验对象，之后还需统一协议、多随机种子和正式消融。</p></article>
+        <article><h3>怎样读横向对比</h3><p>普通基准用共同流程比较，nnU-Net 按其原生规划和训练流程单列。除看重叠程度 Dice，也看 HD95 等边界距离，并按病例检查偏差集中在哪个结构和时相。早期 4 组的空间处理方式有所变化，分别保留实验记录。</p></article>
+      </div>
+      <figure class="architecture">
+        <a href="../../assets/cardiac/candidate-network.webp" aria-label="打开候选分割网络原图"><img src="../../assets/cardiac/candidate-network.webp" width="1920" height="1080" loading="lazy" alt="GN U-Net 候选网络结构，解码器由 D3 到 D2 的上采样使用单级 CARAFE"></a>
+        <figcaption>当前候选在一处解码上采样中加入 CARAFE，用局部内容决定如何重组特征。点击查看网络原图。</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="quantification-title">
+      <h2 id="quantification-title">如何把轮廓变成可核对的数值</h2>
+      <p>心肌薄壁的预测轮廓偏了一点，分割分数可能变化不大，换算到心肌质量或射血分数时却可能产生偏差。已参考 PULSE 的公开流程，用其官方权重跑通本机病例推理。自己的候选模型接入和完整的功能评价仍在推进。</p>
+      <div class="method-grid">
+        <article><h3>恢复物理尺度</h3><p>把预测切片恢复成三维掩膜，用体素尺寸换算左右心室两期容积。两期容积相减得到每搏量，再除以舒张末期容积得到射血分数。心肌质量和近似壁厚从心肌掩膜估算。</p></article>
+        <article><h3>对照人工标注</h3><p>用同一套公式分别处理预测掩膜和人工掩膜，计划比较容积、射血分数和心肌质量的绝对误差与系统偏差。这样能追查是哪些结构误差影响了具体指标。</p></article>
+        <article><h3>核对分类与报告</h3><p>计划以 23 维功能和形态特征训练随机森林，做患者级五分类，并把计算指标、范围标记和分类结果放进结构化报告。全量评估将分别检查测量与分类的表现。</p></article>
+      </div>
+      <p>后续会将候选与基准模型接入同一功能计算流程复验，并推进 M&amp;Ms-2 的正式模型比较，观察跨中心数据上的误差变化。</p>
+    </section>
+
+    <section class="case-section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">数据与方法来源</h2>
+      <ul class="case-list">
+        <li>分割影像取自 ACDC，经过裁切并叠加人工标注或模型预测。<a class="text-link" href="https://doi.org/10.1109/TMI.2018.2837502">Bernard 等，IEEE TMI，2018</a> · <a class="text-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></li>
+        <li>功能指标、辅助分类与报告流程参考 <a class="text-link" href="https://brain-lab-ai.github.io/PULSE/">PULSE 项目</a>。</li>
+      </ul>
+    </section>
   </main>
-  <footer id="contact" class="footer">
-    <div class="shell footer-inner">
-      <span>© 张艺豪</span>
-      <div><a href="https://github.com/Mster111-zhang">GitHub</a><a href="../../about/index.html#credits">图片来源</a></div>
-    </div>
-  </footer>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../#projects">返回项目</a><a href="../../blog/patient-split/">相关笔记：患者级划分</a></footer>
 </body>
 </html>

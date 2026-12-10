@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1619">
+  <meta name="description" content="安心保保险顾问 Agent 案例。查看保险条款问答、产品查询、组合推荐和用户确认的工作流。">
+  <title>安心保 · 保险顾问 Agent · 张艺豪</title>
+  <link rel="icon" type="image/png" href="../../../favicon.png">
+  <link rel="stylesheet" href="../../../portfolio.css">
+  <script src="../../../case-switcher.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="../../../"><span aria-hidden="true">ZY</span>张艺豪</a>
+      <nav aria-label="主导航"><a href="../../../#projects">项目</a><a href="#scenario">业务流程</a><a href="#implementation">实现</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <header class="case-intro">
+      <p class="eyebrow">Agent 应用 · 参考课程架构独立实现顾问后端</p>
+      <h1>安心保<br>保险顾问 Agent</h1>
+      <p class="lede">选保险往往要在产品页、长条款和多个候选方案之间来回切换。安心保在商城里提供一个顾问入口，让用户能先问清条款，再筛产品、比较组合，并确认是否保存。</p>
+    </header>
+
+    <section class="case-section" id="interface" aria-labelledby="interface-title">
+      <h2 id="interface-title">顾问从哪里进入</h2>
+      <p>商城首页按医疗险、重疾险、寿险、意外险等类别展示产品。用户可以先点开感兴趣的产品，也可以从「让顾问帮我选」发起咨询。我的实现工作集中在顾问后端，包括对话编排、条款检索、业务工具和会话恢复。</p>
+      <figure class="architecture">
+        <a href="../../../assets/insurance-store.webp" aria-label="打开安心保商城完整截图"><img src="../../../assets/insurance-store-preview.webp" width="948" height="603" alt="安心保产品列表界面，有险种筛选、产品卡片和让顾问帮我选的入口"></a>
+        <figcaption>安心保商城实机截图。产品卡片上的保费为界面参考价。点击可查看完整截图。</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" id="scenario" aria-labelledby="scenario-title" data-switcher>
+      <h2 id="scenario-title">从咨询到方案保存</h2>
+      <p>按下面的示例对话，看看每一步用了什么信息、调用了什么工具，以及什么时候才允许保存方案。</p>
+      <div class="view-controls" role="group" aria-label="选择对话节点" hidden>
+        <button type="button" class="button" aria-controls="policy-step" aria-pressed="true">条款问答</button>
+        <button type="button" class="button" aria-controls="product-step" aria-pressed="false">产品查询</button>
+        <button type="button" class="button" aria-controls="recommend-step" aria-pressed="false">方案推荐</button>
+        <button type="button" class="button" aria-controls="confirm-step" aria-pressed="false">确认保存</button>
+      </div>
+      <article class="step-panel" id="policy-step">
+        <h3>条款问答</h3>
+        <blockquote>「这款医疗险对免赔额是怎么规定的？」</blockquote>
+        <p>先把查询限定到当前产品，再搜索与「免赔额」相关的条款。命中小片段后取回所在段落，把前后限定条件一并交给模型。前端随回答展示引用，用户可以回看原文。</p>
+      </article>
+      <article class="step-panel" id="product-step">
+        <h3>产品查询</h3>
+        <blockquote>「按我的预算，现有哪些产品可以选？」</blockquote>
+        <p>从对话提取产品类别和保费范围，必要时通过追问补足条件，再用结构化参数调用产品查询工具。返回的产品候选供后续对话引用，避免在推荐时凭记忆生成产品或保费。</p>
+      </article>
+      <article class="step-panel" id="recommend-step">
+        <h3>方案推荐</h3>
+        <blockquote>「把医疗险和意外险搭成一个组合。」</blockquote>
+        <p>把用户的保障需求、预算和实际查到的产品放在一起，组织成一套可核对的组合。对话会先展示方案，给用户留出进一步修改需求或确认的机会。</p>
+      </article>
+      <article class="step-panel" id="confirm-step">
+        <h3>确认保存</h3>
+        <blockquote>「这套可以，帮我保存。」</blockquote>
+        <p>向客户端发出确认请求，将候选方案和执行位置保留在会话状态中。用户确认后沿同一会话恢复节点并调用保存工具，拒绝时结束本次写入流程。</p>
+      </article>
+    </section>
+
+    <section class="case-section" id="implementation" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">后端实现</h2>
+      <div class="detail-list">
+        <article><h3>切块保留条款层级</h3><p>PDF 转成 Markdown 后，先依据章节标题确定较长的父块，再切出用于召回的子块。Milvus 同时做语义和关键词检索，通过产品标识限定范围，用父块标识回查 PostgreSQL 中的段落，并把来源随回答返回。</p></article>
+        <article><h3>根据对话意图进入相应工具</h3><p>用 LangGraph 把意图识别、条款检索和商城工具编排到工作流中。条款咨询用检索结果支撑回答，产品筛选和方案保存通过工具查询或调用商城业务接口。用户换个问法时，会话状态仍能提供前文涉及的产品或已明确的需求。</p></article>
+        <article><h3>用会话状态跨越两次请求</h3><p>FastAPI 通过 SSE 推送回复、引用和确认事件，PostgreSQL 保存会话状态。LangGraph 在保存前用 interrupt 暂停，前端下一次请求带回同一会话 ID 与用户选择，再用 Command 恢复执行。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>© 张艺豪</span><a href="../../../#projects">返回项目</a><a href="../../../#contact">联系我</a></footer>
+</body>
+</html>

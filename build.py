@@ -81,8 +81,7 @@ def card(prefix, route, title, label, description, image=None, action="查看项
     if image:
         cover = f"""<a class="card-image" href="{local(prefix, route)}" tabindex="-1" aria-hidden="true">
         <img src="{prefix}{image}" alt="" loading="lazy" decoding="async"></a>"""
-    return f"""<article class="card">
-      {cover}
+    return f"""<article class="card">{cover}
       <div class="card-content">
         <p class="metadata">{label}</p>
         <h3><a href="{local(prefix, route)}">{title}</a></h3>
@@ -113,8 +112,8 @@ MRI = (
     "research/cardiac-mri/",
     "基于心脏 MRI 的心肌功能评估",
     "硕士研究课题 · 2025.12 至今",
-    "从心脏 MRI 自动分割心室与心肌，探索薄壁和边界的精细表征，并开发功能量化原型。",
-    "assets/cardiac-mri-comparison.png",
+    "查看同一病例的原始影像、人工标注和预测，了解候选网络与心功能量化研究进展。",
+    "assets/cardiac/ed-model.webp",
 )
 AGENT = (
     "projects/agent/",
@@ -129,7 +128,18 @@ TEXT_TO_SQL = (
     "独立完成 · Text-to-SQL",
     "用自然语言查询 MySQL，自动生成并执行 SQL，再返回文字汇总与 ECharts 图表。",
 )
-MORE_AGENT_PROJECTS = ()
+INSURANCE = (
+    "projects/agent/insurance/",
+    "安心保 · 保险顾问 Agent",
+    "Agent 应用 · 个人实现",
+    "参考课程架构独立实现顾问后端，串联条款问答、产品查询、方案推荐与确认保存。",
+)
+RELEASE = (
+    "projects/release-triage/",
+    "发布异常归因 Agent",
+    "Agent 应用 · 可交互演示",
+    "从发布记录、错误日志和服务指标中查找原因，并展示支撑结论的证据。",
+)
 HEALTH = (
     "projects/health-records/",
     "公共卫生健康档案系统",
@@ -167,11 +177,12 @@ page("projects/", "工程项目", "本科毕设、实习开发和 Java 后端项
      lead("工程项目", "本科毕设、实习开发和业务系统。")
      + f'<div class="shell collection"><div class="card-grid">{card("../", *HEALTH)}{card("../", *PARKING)}</div></div>')
 
-additional_agent_cards = "".join(card("../../", *project) for project, _ in MORE_AGENT_PROJECTS)
-project_slots = '<div class="project-slot">预留项目位</div>' * max(0, 2 - len(MORE_AGENT_PROJECTS))
-
 page(AGENT[0], AGENT[1], AGENT[3], lead(AGENT[1], AGENT[3])
      + f"""<div class="shell collection">
+       <section class="project-followup card-grid" aria-label="代表项目">
+         {card("../../", *INSURANCE, action="查看案例")}
+         {card("../../", *RELEASE, action="打开演示")}
+       </section>
        <article class="paper-panel agent-case">
          <p class="metadata">{TEXT_TO_SQL[2]}</p>
          <h2><a href="{local("../../", TEXT_TO_SQL[0])}">{TEXT_TO_SQL[1]}</a></h2>
@@ -183,28 +194,11 @@ page(AGENT[0], AGENT[1], AGENT[3], lead(AGENT[1], AGENT[3])
          </div>
          <a class="text-link" href="{local("../../", TEXT_TO_SQL[0])}">查看实现细节 ↗</a>
        </article>
-       <section class="project-followup card-grid" aria-label="更多项目">
-         {additional_agent_cards}
-         {project_slots}
-       </section>
      </div>""")
 
 page("blog/", "技术博客", "医学影像与大模型 Agent 学习笔记。",
      lead("技术博客", "从实验和开发中遇到的具体问题出发。")
      + f'<div class="shell collection">{note_links("../")}</div>')
-
-detail(*MRI[:4], [
-    ("分割结果示例", """<figure class="article-image result-figure">
-      <a href="../../assets/cardiac-mri-comparison.png" aria-label="打开高分辨率心脏 MRI 分割对比图">
-        <img src="../../assets/cardiac-mri-comparison.png" width="1405" height="645"
-          alt="同一心脏 MRI 切片的原始影像、人工标注和模型预测。红色是左心室，黄色是心肌，蓝色是右心室。">
-      </a>
-      <figcaption>同一验证切片，左为原始影像，中为人工标注，右为模型预测。点击可查看原图。图像经裁切并叠加标注和预测轮廓。数据来源 <a href="https://doi.org/10.1109/TMI.2018.2837502">Bernard 等，ACDC</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
-    </figure>"""),
-    ("研究背景", "<p>心脏 MRI 可以用来观察心室和心肌的结构。要从图像进一步估算心室容积与射血分数，需要先准确地识别这些结构。心肌薄壁或心室边界分得不够细，都可能影响后续量化。</p>"),
-    ("我做了什么", "<ol><li>用 Python 和 PyTorch 搭建分割实验框架，统一数据预处理、空间几何对齐、训练、推理和评价流程。</li><li>按患者划分数据，实现左心室、右心室与心肌的自动分割，在 ACDC 数据集上完成五类模型的首轮基准训练与验证。</li><li>围绕改良 U-Net 探索内容感知上采样和多尺度语义融合，进行结构筛选和模块对照分析。</li></ol>"),
-    ("评估与当前进展", '<p>用 Dice 查看预测与标注的重叠程度，用 HD95 查看边界距离，并结合逐病例误差分析定位典型失误。流程支持预测可视化和实验报告导出，已开发心室容积和射血分数计算原型。</p><p><a href="../../blog/patient-split/index.html">相关笔记：医学影像为什么要按患者划分数据</a></p>'),
-])
 
 detail(*TEXT_TO_SQL, [
     ("运行效果", """<figure class="article-image result-figure">
@@ -228,9 +222,6 @@ detail(*TEXT_TO_SQL, [
       <li><strong>图表展示</strong>　根据汇总结果生成 ECharts 参数，通过条件分支输出折线图、柱状图或饼图。</li>
     </ol>"""),
 ])
-
-for project, sections in MORE_AGENT_PROJECTS:
-    detail(*project[:4], sections)
 
 detail(*HEALTH, [
     ("项目背景", "<p>居民、医生和管理员在健康档案管理中需要完成不同操作。本科毕设围绕这些使用场景，开发了档案录入、查询、预警和统计功能。</p>"),
