@@ -7,7 +7,7 @@
   <meta name="description" content="张艺豪，东北林业大学计算机技术硕士在读，关注 Agent 应用开发与心脏 MRI 研究。">
   <title>张艺豪 · 个人作品集</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="stylesheet" href="assets/home.a7eed3160a.css">
+  <link rel="stylesheet" href="assets/home.69061ca90d.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -17,6 +17,7 @@
       <a href="#home" title="首页" aria-current="location"><span>首页</span></a>
       <a href="#about" title="关于我"><span>关于我</span></a>
       <a href="#projects" title="项目"><span>项目</span></a>
+      <a href="#notes" title="技术笔记"><span>笔记</span></a>
       <a href="#experience" title="实习"><span>实习</span></a>
       <a href="#campus" title="校园"><span>校园</span></a>
       <a href="#contact" title="联系我"><span>联系我</span></a>
@@ -105,7 +106,7 @@
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="shell">
         <h2 id="projects-title" class="section-title">代表项目</h2>
-        <div class="project-index-links"><a href="projects/agent/">更多 Agent 项目</a><a href="projects/">其他工程项目</a><a href="blog/">技术笔记</a></div>
+        <div class="project-index-links" aria-label="在本页查看项目"><a href="#anxinbao">安心保</a><a href="#agent-demo">发布归因</a><a href="#cardiac-mri">心脏 MRI</a><a href="#dify-workflow">Dify</a><a href="#engineering">其他工程项目</a><a href="#notes">技术笔记</a></div>
         <div class="project-stack">
           <article id="anxinbao" class="panel project">
             <header class="project-header"><p>Agent 应用开发</p><p>参考课程架构 · 独立实现顾问后端</p></header>
@@ -114,7 +115,6 @@
                 <h3>安心保 · 保险顾问 Agent</h3>
                 <p class="project-lead">我做的是保险商城里「让顾问帮我选」的后端。从用户问一款保险的条款开始，到按预算查产品、比较保障组合、确认后保存方案，这几步都能放在同一段对话里。</p>
                 <div class="project-tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>Milvus</span><span>PostgreSQL</span></div>
-                <div class="hero-actions"><a class="outline primary" href="projects/agent/insurance/">看我怎么实现</a></div>
               </div>
               <figure class="project-figure">
                 <a href="assets/insurance-store.webp" data-preview aria-label="放大安心保商城实机截图"><img src="assets/insurance-store-preview.webp" width="948" height="603" loading="lazy" alt="安心保保险商城的险种筛选、产品列表与顾问入口"></a>
@@ -122,14 +122,15 @@
               </figure>
             </div>
             <ol class="flow" aria-label="安心保顾问流程"><li>查产品条款</li><li>按需求筛产品</li><li>生成保障组合</li><li>确认后保存</li></ol>
-            <details class="project-details">
-              <summary>展开我做的后端</summary>
+            <section class="project-details">
+              <h4>我做的后端</h4>
               <ul class="point-list">
                 <li>我用 LangGraph 串接意图识别、条款检索和商城工具，让问条款与筛产品分别取到合适的数据。</li>
                 <li>我把保险条款拆成用于检索的小片段和用于回复的完整段落，按产品范围在 Milvus 里检索，再取回原文给出引用。</li>
                 <li>保存方案前先暂停流程。FastAPI 流式推送确认事件，并用 PostgreSQL 保存会话状态等用户选择。</li>
               </ul>
-            </details>
+              <p class="panel-copy">比如有人问「这款医疗险的免赔额是多少」，我让系统先限定产品范围，再用语义与关键词混合检索定位条款，把前后限制条件一起拿来生成有引用的回答。用户转而要求按预算推荐时，我让 Agent 调商城接口取真实候选。确认保存时，LangGraph 通过同一个会话 ID 恢复执行，用户拒绝就结束这次写入。</p>
+            </section>
           </article>
 
           <article id="agent-demo" class="panel project">
@@ -140,19 +141,19 @@
             <ol class="flow" aria-label="排查工作流"><li>输入告警与证据</li><li>选择查询工具</li><li>校验时序与信号</li><li>生成带引用的报告</li></ol>
             <div class="hero-actions">
               <a class="outline primary" href="projects/release-triage/">免费体验 <span aria-hidden="true">↗</span></a>
-              <a class="outline" href="projects/release-triage/#case-notes-title">看我怎么排查</a>
               <a class="outline" href="https://github.com/Mster111-zhang/release-triage-agent">查看源码 <span aria-hidden="true">↗</span></a>
             </div>
             <p class="muted">网页体验使用浏览器规则；完整源码包含 Python / LangGraph 工作流和可配置的百炼接口。</p>
             <div class="project-outcome"><strong>本地验证</strong><span>6 个合成案例通过诊断与引用校验。5 项接口测试覆盖证据导入、输入校验、查询时段、冲突处理和异常回退。</span></div>
-            <details class="project-details">
-              <summary>展开实现与评测</summary>
+            <section class="project-details">
+              <h4>我怎么做排查和验证</h4>
               <ul class="point-list">
                 <li>用 LangGraph 编排决策和查询节点；按来源和 UTC 时段执行参数化 SQLite 查询。</li>
                 <li>校验导入证据与 Function Calling 参数，证据不足或存在冲突时返回待补充结论；在线调用失败时标记回退。</li>
                 <li>对照“发现发布就归因发布”的基线，检查分类、引用与提前停止。评测成绩仅描述固定合成案例的表现。</li>
               </ul>
-            </details>
+              <p class="panel-copy">以「支付请求积压」为例，我先查发布记录，发现支付超时阈值仍是 1200 毫秒。然后用日志确认请求卡在等待支付响应，再对上 P95 从 390 毫秒升到 1720 毫秒的事实。这个场景里，证据支持先查下游支付服务。每类证据最多查一次，够用就结束。缺关键证据时，报告会指出还需要查什么。</p>
+            </section>
           </article>
 
           <article id="cardiac-mri" class="panel project">
@@ -166,10 +167,9 @@
               </a>
               <figcaption>同一验证切片的原图、人工标注和预测结果。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
             </figure>
-            <div class="hero-actions"><a class="outline primary" href="research/cardiac-mri/">看我的研究过程与结果</a><a class="outline" href="research/cardiac-mri/#comparison">对照舒张和收缩影像</a></div>
             <div class="project-outcome"><strong>当前进展</strong><span>完成五类模型的首轮基准训练与验证，已实现预测可视化、实验报告导出及心功能计算原型。</span></div>
-            <details class="project-details">
-              <summary>展开实验方法与评估</summary>
+            <section class="project-details">
+              <h4>我怎么比较分割模型</h4>
               <ul class="point-list">
                 <li>统一影像预处理、空间几何对齐和患者级数据划分，用同一实验流程对比模型。</li>
                 <li>围绕改良 U-Net 探索内容感知上采样与多尺度语义融合，开展结构筛选和模块对照。</li>
@@ -177,7 +177,22 @@
                 <li>后续计划参考 PULSE 提取 23 维指标，开展患者级五分类，并生成带异常标记的结构化报告。</li>
                 <li>规划 M&amp;Ms-2、Sunnybrook 外部验证及 CAMUS 少样本适配。</li>
               </ul>
-            </details>
+              <p class="panel-copy">我先固定患者级的数据划分，把切片预测放回原始位置再做三维评估。在 20 例、40 个时相的 ACDC 开发验证里，我用 Dice 看重叠程度，用 HD95 看边界偏差。基础骨干平均 Dice 为 91.79%，加入单级 CARAFE 的候选为 92.10%。我先用这组开发结果挑复验对象，后续再用统一协议做正式消融和独立测试。</p>
+              <div class="gallery">
+                <figure class="project-figure">
+                  <a href="assets/cardiac/validation-slice.webp" data-preview aria-label="放大另一张心脏 MRI 切片的误差对照"><img src="assets/cardiac/validation-slice.webp" width="1600" height="872" loading="lazy" alt="一张舒张末期切片的原图、人工标注、模型预测与误差"></a>
+                  <figcaption>另外一张 ACDC 舒张末期切片及误差图。图上的分数属于这一切片示例。<a href="https://doi.org/10.1109/TMI.2018.2837502">ACDC 数据来源</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <a href="assets/cardiac/candidate-network.webp" data-preview aria-label="放大候选分割网络结构图"><img src="assets/cardiac/candidate-network.webp" width="1920" height="1080" loading="lazy" alt="带单级 CARAFE 的 GN U-Net 候选网络结构"></a>
+                  <figcaption>我在候选 U-Net 的一处解码上采样中加入 CARAFE，用局部内容重组特征。</figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="project-details">
+              <h4>我怎么把轮廓转成功能指标</h4>
+              <p class="panel-copy">我用舒张末期和收缩末期的三维掩膜及体素尺寸换算心室容积。两期容积的差是每搏量，再除以舒张末期容积就得到射血分数。下一步把预测掩膜算出的指标和人工掩膜算出的指标逐例对照，想弄清楚哪一块边界分偏了最影响实际测量。</p>
+            </section>
           </article>
 
           <article id="dify-workflow" class="panel project">
@@ -186,11 +201,146 @@
             <p class="project-lead">我想先跑通一个简单场景。比如问「查询全年级平均成绩」，让工作流把问题转成 SQL、查 MySQL，再把查到的数据整理成一段总结和一张图。</p>
             <div class="project-tags"><span>Dify Chatflow</span><span>MySQL</span><span>SQL 工具</span><span>ECharts</span></div>
             <ol class="flow" aria-label="Dify 查数流程"><li>输入统计问题</li><li>生成并执行 SQL</li><li>整理查询结果</li><li>选择图表并输出</li></ol>
-            <figure class="project-figure">
-              <a href="assets/dify-query-result.png" data-preview aria-label="放大 Dify 查数结果截图"><img src="assets/dify-query-result.png" width="1660" height="984" loading="lazy" alt="Dify 预览中的成绩统计文字和各年级平均成绩柱状图"></a>
-              <figcaption>我在 Dify 预览里用年级平均成绩问题检查查询、汇总和柱状图输出。</figcaption>
-            </figure>
-            <div class="hero-actions"><a class="outline primary" href="projects/agent/text-to-sql/">看工作流与运行截图</a></div>
+            <div class="gallery">
+              <figure class="project-figure">
+                <a href="assets/dify-query-result.png" data-preview aria-label="放大 Dify 查数结果截图"><img src="assets/dify-query-result.png" width="1660" height="984" loading="lazy" alt="Dify 预览中的成绩统计文字和各年级平均成绩柱状图"></a>
+                <figcaption>我在 Dify 预览里用年级平均成绩问题检查查询、汇总和柱状图输出。</figcaption>
+              </figure>
+              <figure class="project-figure">
+                <a href="assets/dify-query-workflow.png" data-preview aria-label="放大 Dify 工作流节点图"><img src="assets/dify-query-workflow.png" width="1636" height="739" loading="lazy" alt="Dify 查数工作流，从 SQL 生成、执行和汇总到图表分支"></a>
+                <figcaption>Dify Chatflow 的节点布局，点图可看完整流程。</figcaption>
+              </figure>
+            </div>
+            <section class="project-details">
+              <h4>我怎么搭这个简单流程</h4>
+              <p class="panel-copy">我先让模型把提问转成 SQL，再用代码节点解析语句并调用 MySQL 查询工具。拿到行数据后，我用汇总节点输出文字，按图表类型分支把数据填给 ECharts。调试时我把生成的 SQL、实际返回的数值和最终图表按顺序对一遍，定位偏差发生在哪一步。</p>
+            </section>
+          </article>
+        </div>
+        <section id="engineering" class="engineering" aria-labelledby="engineering-title">
+          <h3 id="engineering-title" class="section-title">其他工程项目</h3>
+          <div class="about-grid">
+            <article class="panel">
+              <h4>公共卫生健康档案系统</h4>
+              <p class="panel-copy">这是我的本科毕设。我按居民、医生和管理员的使用场景设计档案录入、查询和预警，用短信提醒和图表呈现异常或统计结果。我还实现了过敏史查询接口，给跨机构查询留出统一入口。</p>
+              <div class="project-tags"><span>Spring Boot</span><span>MySQL</span><span>Redis</span><span>Bootstrap</span></div>
+            </article>
+            <article class="panel">
+              <h4>智慧停车管理系统</h4>
+              <p class="panel-copy">实习时我参与了智慧停车系统开发。页面交互、业务处理和数据访问按 MVC 分离。遇到涉及多次写入的操作，我用 MySQL 事务保证操作要么一起成功，要么一起回滚。</p>
+              <div class="project-tags"><span>Spring Boot</span><span>MySQL</span><span>JSP</span><span>百度地图 SDK</span></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="notes" class="section" aria-labelledby="notes-title">
+      <div class="shell">
+        <h2 id="notes-title" class="section-title">技术笔记</h2>
+        <p class="note-intro">这是我整理的深度学习基础笔记。从 Python 和 NumPy 处理输入，接着看 PyTorch 的 DNN、CNN，最后用 Matplotlib 看结果、用 Pandas 整理数据。</p>
+        <div class="project-index-links note-index" aria-label="深度学习笔记目录"><a href="#note-python">Python</a><a href="#note-numpy">NumPy</a><a href="#note-dnn">DNN</a><a href="#note-cnn">CNN</a><a href="#note-matplotlib">Matplotlib</a><a href="#note-pandas">Pandas</a></div>
+        <div class="notes-grid">
+          <article class="panel note-card" id="note-python">
+            <h3>Python 基础</h3>
+            <p class="panel-copy">我从类型、判断和循环入手，再把重复的处理封装成函数。做数据预处理时，这些基础语法常用来筛样本、记录标签和检查输入。</p>
+            <ul class="point-list">
+              <li>字符串、数字和布尔值可以转换。条件判断前先确认类型，例如 <code>bool("0")</code> 为真，因为它是非空字符串。</li>
+              <li>列表适合按顺序存样本，字典适合用编号查属性，集合适合去重，元组常用来表示固定的结构。</li>
+              <li>用函数声明输入和返回值。筛选与转换步骤很短时，用列表推导式写清楚保留条件。</li>
+            </ul>
+            <pre><code>samples = {"a": 83, "b": 61, "c": 76}
+passed = [name for name, score in samples.items()
+          if score &gt;= 70]
+print(passed)  # ['a', 'c']</code></pre>
+          </article>
+          <article class="panel note-card" id="note-numpy">
+            <h3>NumPy 数组库</h3>
+            <p class="panel-copy">我看 NumPy 数组时先看 <code>shape</code>、<code>ndim</code> 和 <code>dtype</code>。在影像任务里，先确认轴代表什么，再决定该沿哪个轴聚合或变形。</p>
+            <ul class="point-list">
+              <li><code>arange</code>、<code>zeros</code>、<code>reshape</code> 用来快速建小样例。<code>transpose</code> 调换轴的顺序，<code>concatenate</code> 沿已有轴拼接。</li>
+              <li>基本切片通常返回共享数据的视图。要独立修改一块数据时，对切片用 <code>copy()</code>。</li>
+              <li>广播从末尾的维度开始比，长度相同或其中一个为 1 才能自动扩展。二维数组的 <code>mean(axis=0)</code> 会沿行聚合，每列留一个均值。</li>
+            </ul>
+            <pre><code>import numpy as np
+
+scores = np.arange(6).reshape(2, 3)
+offset = np.array([10, 20, 30])
+print((scores + offset).mean(axis=0))
+# [11.5 22.5 33.5]</code></pre>
+          </article>
+          <article class="panel note-card" id="note-dnn">
+            <h3>深度神经网络（DNN）</h3>
+            <p class="panel-copy">我用 PyTorch 的张量、全连接层和激活函数理解训练循环。把手写数字识别的图像展平后送入全连接网络，输出对应十个类别的分数。</p>
+            <ul class="point-list">
+              <li>先划分训练和评估数据，确认批次中的输入、标签与模型在同一个设备上。用 <code>DataLoader</code> 按批取样本。</li>
+              <li>每批先清梯度，再做前向传播、计算损失、反向传播和参数更新。一个 epoch 表示训练集被完整遍历一次。</li>
+              <li>评估时切换到 <code>model.eval()</code>，在 <code>torch.no_grad()</code> 下计算指标，单独观察泛化表现。</li>
+            </ul>
+            <pre><code>model.train()
+for inputs, labels in train_loader:
+    optimizer.zero_grad()
+    logits = model(inputs)
+    loss = criterion(logits, labels)
+    loss.backward()
+    optimizer.step()</code></pre>
+          </article>
+          <article class="panel note-card" id="note-cnn">
+            <h3>卷积神经网络（CNN）</h3>
+            <p class="panel-copy">我把 CNN 的重点记在空间结构上。卷积用同一组权重扫过不同位置，提取局部特征。输入写成 <code>N, C, H, W</code>，我先拆开检查批量、通道、高和宽。</p>
+            <ul class="point-list">
+              <li>卷积核大小、步幅和填充决定输出高宽。输出通道数对应滤波器数量。</li>
+              <li>池化压缩空间尺寸。<code>3×3</code> 卷积在步幅 1、填充 1 时保留高宽，随后 <code>2×2</code> 最大池化可以把偶数尺寸减半。</li>
+              <li>从 LeNet 到 AlexNet 可以看网络如何加深。GoogLeNet 用并行分支组合特征，ResNet 用残差连接传递信息。</li>
+            </ul>
+            <pre><code>import torch
+from torch import nn
+
+x = torch.zeros(4, 1, 28, 28)
+conv = nn.Conv2d(1, 8, kernel_size=3, padding=1)
+pool = nn.MaxPool2d(2)
+print(pool(conv(x)).shape)  # [4, 8, 14, 14]</code></pre>
+          </article>
+          <article class="panel note-card" id="note-matplotlib">
+            <h3>Matplotlib 绘图库</h3>
+            <p class="panel-copy">我把 <code>Figure</code> 当成整张画布，把每个 <code>Axes</code> 当成其中一幅图。对照训练曲线和影像时，用子图能让不同结果共享清楚的阅读顺序。</p>
+            <ul class="point-list">
+              <li>用 <code>plot</code> 看连续变化、<code>bar</code> 比类别、<code>scatter</code> 看关系、<code>imshow</code> 看二维网格或影像。</li>
+              <li>多条曲线要标明图例，坐标轴写清迭代轮次、指标和单位。横向对照时先核对坐标范围。</li>
+              <li>用 <code>savefig</code> 导出图，保存前检查文字、图例和色条是否完整。</li>
+            </ul>
+            <pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [0.81, 0.68, 0.59])
+ax.set(xlabel="Epoch", ylabel="Loss")
+fig.savefig("loss.png", dpi=160, bbox_inches="tight")</code></pre>
+          </article>
+          <article class="panel note-card" id="note-pandas">
+            <h3>Pandas 标签库</h3>
+            <p class="panel-copy">我用 <code>Series</code> 表示一列带标签的数据，用 <code>DataFrame</code> 表示整张表。先核对行索引、列名和类型，再筛选样本、处理空值和做统计。</p>
+            <ul class="point-list">
+              <li><code>loc</code> 按标签取行列，<code>iloc</code> 按位置取行列。两者在索引被更改后尤其容易混淆。</li>
+              <li>用 <code>isna</code> 找缺失值，再根据业务含义选择 <code>dropna</code> 或 <code>fillna</code>。</li>
+              <li>合并病例或实验表时，先检查编号是否唯一、能否对应上，合并后再核对行数和空值。</li>
+            </ul>
+            <pre><code>import pandas as pd
+
+df = pd.DataFrame({"score": [0.89, None, 0.93]},
+                  index=["a", "b", "c"])
+valid = df.dropna(subset=["score"])
+print(round(valid.loc[:, "score"].mean(), 2))  # 0.91</code></pre>
+          </article>
+        </div>
+        <p class="note-credit">整理参考 Bilibili「爆肝杰哥」的 Python 与 PyTorch 深度学习讲义和配套 Notebook。页面示例按各节主题重新编写。</p>
+        <div class="about-grid note-related">
+          <article class="panel">
+            <h3>医学影像为什么要按患者划分</h3>
+            <p class="panel-copy">同一人的相邻切片往往很像。我先分患者，再将两期影像和切片归到对应集合，避免模型在验证时遇到训练中见过的患者。汇报结果也按病例核对，便于回看偏差出在哪里。</p>
+          </article>
+          <article class="panel">
+            <h3>我怎么理解 Agent 工作流</h3>
+            <p class="panel-copy">节点处理一步任务，状态记住上一步得到了什么，条件边决定下一步去哪。做工具调用时，我喜欢沿着状态看哪些信息来自工具、哪些文字由模型生成。</p>
           </article>
         </div>
       </div>
@@ -345,7 +495,6 @@
       hero.classList.toggle('is-animating', active);
       if (reducedMotion.matches) {
         typedText.textContent = directions.join(' / ');
-        document.querySelectorAll('.reveal-pending').forEach(element => element.classList.remove('reveal-pending'));
       } else {
         typedText.textContent = directions[directionIndex].slice(0, letterCount);
         if (active) typingTimer = setTimeout(typeDirection, 1800);
@@ -358,24 +507,8 @@
         syncMotion();
       });
       heroObserver.observe(hero);
-
-      const revealObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('reveal-pending');
-            revealObserver.unobserve(entry.target);
-          }
-        }
-      }, { rootMargin: '0px 0px -24px 0px' });
-      if (!reducedMotion.matches) {
-        for (const element of document.querySelectorAll('.section-title, .section .panel')) {
-          if (element.getBoundingClientRect().top > innerHeight) {
-            element.classList.add('reveal-item', 'reveal-pending');
-            revealObserver.observe(element);
-          }
-        }
-      }
     }
+
     document.addEventListener('visibilitychange', syncMotion);
     reducedMotion.addEventListener('change', syncMotion);
     syncMotion();
