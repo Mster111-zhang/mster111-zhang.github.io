@@ -18,8 +18,8 @@
       <a href="#about" title="关于我"><span>关于我</span></a>
       <a href="#campus" title="校园经历"><span>校园经历</span></a>
       <a href="#projects" title="项目经历"><span>项目经历</span></a>
-      <a href="#notes" title="学习笔记"><span>学习笔记</span></a>
       <a href="#experience" title="实习经历"><span>实习经历</span></a>
+      <a href="#notes" title="学习笔记"><span>学习笔记</span></a>
       <a href="#contact" title="联系我"><span>联系我</span></a>
     </nav>
     <div class="sidebar-links">
@@ -187,6 +187,35 @@
       </div>
     </section>
 
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="shell">
+        <h2 id="experience-title" class="section-title">实习经历</h2>
+        <div class="timeline experience-list">
+          <article class="panel">
+            <header class="project-header"><h3>北京智慧星光信息技术股份有限公司</h3><p>2024.02–2024.04</p></header>
+            <p class="muted">Python 数据采集实习生</p>
+            <p class="panel-copy">我在团队的采集框架中开发和维护 Python 脚本，把不同网页上的信息解析成统一字段。脚本联调时，我会分别核对页面响应、字段提取和清洗结果。</p>
+            <ul class="point-list">
+              <li><strong>采集脚本适配</strong>　用 Requests 构造请求，结合 XPath 和正则表达式提取、清洗字段，并根据不同页面结构调整解析规则。</li>
+              <li><strong>请求与解析排查</strong>　用 Charles 检查请求和响应，区分请求失败与解析结果异常，再调整对应的脚本逻辑。</li>
+            </ul>
+            <div class="project-tags"><span>Python</span><span>Requests</span><span>XPath</span><span>Charles</span></div>
+          </article>
+
+          <article class="panel">
+            <header class="project-header"><h3>北京华育兴业科技有限公司哈尔滨分公司</h3><p>2023.09–2024.01</p></header>
+            <p class="muted">在校实习生 · 智慧停车系统</p>
+            <p class="panel-copy">我参与了智慧停车管理系统的 Java Web 开发与联调，主要接触页面请求、业务处理和数据库之间的衔接。</p>
+            <ul class="point-list">
+              <li><strong>分层开发与联调</strong>　按 MVC 组织 JSP 页面、Spring Boot 业务逻辑和 MySQL 数据访问，核对页面提交的字段及后端处理结果。</li>
+              <li><strong>业务数据一致性</strong>　将同一次操作涉及的多步写入放进 MySQL 事务，部分写入失败时回滚，避免留下半完成的数据。</li>
+            </ul>
+            <div class="project-tags"><span>Spring Boot</span><span>MySQL</span><span>JSP</span><span>百度地图 SDK</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="notes" class="section" aria-labelledby="notes-title">
       <div class="shell">
         <h2 id="notes-title" class="section-title">学习笔记</h2>
@@ -229,28 +258,6 @@ ax.set(xlabel=&quot;Epoch&quot;, ylabel=&quot;Loss&quot;)</code></pre>
             <pre><code>valid = df.dropna(subset=[&quot;score&quot;])
 print(valid.loc[:, &quot;score&quot;].mean())</code></pre>
             <div class="hero-actions"><a class="outline" href="notes/pandas/" aria-label="Pandas 标签库笔记详情">笔记详情</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="shell">
-        <h2 id="experience-title" class="section-title">实习经历</h2>
-        <div class="timeline experience-list">
-          <article class="panel">
-            <header class="project-header"><h3>北京智慧星光信息技术股份有限公司</h3><p>2024.02–2024.04</p></header>
-            <p class="muted">Python 数据采集实习生</p>
-            <p class="panel-copy">基于内部类 Scrapy 框架开发、调试和部署采集脚本，个人任务累计覆盖 270+ 个站点，日均新增数据 10 万+ 条。</p>
-            <ul class="point-list"><li>使用 Requests、XPath 和正则表达式完成请求构造、网页解析及清洗。</li><li>使用 Charles 排查请求头与动态参数，完成 70+ 个加密站点的请求参数分析与采集适配。</li></ul>
-            <div class="project-tags"><span>Python</span><span>Requests</span><span>XPath</span><span>Charles</span></div>
-          </article>
-
-          <article class="panel">
-            <header class="project-header"><h3>北京华育兴业科技有限公司哈尔滨分公司</h3><p>2023.09–2024.01</p></header>
-            <p class="muted">在校实习生 · 智慧停车系统</p>
-            <p class="panel-copy">参与智慧停车系统开发，按 MVC 分离页面、业务逻辑和数据访问。涉及多步写入的业务使用 MySQL 事务维护一致性。</p>
-            <div class="project-tags"><span>Spring Boot</span><span>MySQL</span><span>JSP</span><span>百度地图 SDK</span></div>
           </article>
         </div>
       </div>
