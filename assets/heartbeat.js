@@ -21,10 +21,10 @@ const fragmentSource = `
   uniform float contraction;
 
   // Ellipse estimates from the LV overlays in the two source frames.
-  const vec2 edCenter = vec2(.555, .548);
-  const vec2 esCenter = vec2(.551, .517);
-  const vec2 edRadius = vec2(.178, .190);
-  const vec2 esRadius = vec2(.112, .127);
+  const vec2 edCenter = vec2(.420, .613);
+  const vec2 esCenter = vec2(.445, .561);
+  const vec2 edRadius = vec2(.205, .184);
+  const vec2 esRadius = vec2(.098, .092);
 
   void main() {
     float horizontal = point.x * 790.0;

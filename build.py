@@ -113,8 +113,8 @@ MRI = (
     "research/cardiac-mri/",
     "基于心脏 MRI 的心肌功能评估",
     "硕士研究课题 · 2025.12 至今",
-    "查看同一病例的原始影像、人工标注和预测，了解候选网络与心功能量化研究进展。",
-    "assets/cardiac/ed-model.webp",
+    "查看 ED/ES 双时相 MwNet、ACDC 与 M&Ms-2 分割对照、PULSE 心功能评价复现及区域功能研究进展。",
+    "assets/cardiac/mwnet-acdc-ed-model.webp",
 )
 AGENT = (
     "projects/agent/",
